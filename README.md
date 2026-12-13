@@ -14,9 +14,9 @@ GitHub Pages serves the static site from the root of `main`. There’s no build 
 
 ## Soundtrack
 
-The [player](https://highestsignal.link/#soundtrack) streams one MP3 at a time. The track list, playback controls and durations live in `soundtrack.js`. Danger is the homepage selection. The playlist continues from the selected song and wraps after Founder’s Tower.
+The [player](https://highestsignal.link/#soundtrack) streams one MP3 at a time. The track list, playback controls and durations live in `soundtrack.js`. Danger is the homepage selection. The playlist continues from the selected song and returns to Opening after Main Menu.
 
-Opening, Assassinate and Danger are Highest Signal remixes of Russell Shaw’s *Syndicate* score. Night Circuit is an original composition. The menu and district selections use in-game music from ElevenLabs Music. The district mixes combine the atmospheric and pursuit layers for listening outside the game.
+Opening, Assassinate and Danger are Highest Signal remixes of Russell Shaw’s *Syndicate* score. Night Circuit is an original composition. The Main Menu theme uses music from ElevenLabs Music.
 
 ## Credits
 

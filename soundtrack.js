@@ -6,11 +6,7 @@
     { id: 'assassinate', title: 'Assassinate', seconds: 208 },
     { id: 'danger', title: 'Danger', seconds: 96 },
     { id: 'night-circuit', title: 'Night Circuit', seconds: 120 },
-    { id: 'menu', title: 'Main Menu', seconds: 48 },
-    { id: 'atrium', title: 'Market Atrium', seconds: 40 },
-    { id: 'relay', title: 'Relay Exchange', seconds: 40 },
-    { id: 'clinic', title: 'Clinic Run', seconds: 46.08 },
-    { id: 'tower', title: 'Founder’s Tower', seconds: 34.56 }
+    { id: 'menu', title: 'Main Menu', seconds: 48 }
   ];
   const two = n => String(n).padStart(2, '0');
   const clock = seconds => Math.floor(seconds / 60) + ':' + two(Math.floor(seconds % 60));
