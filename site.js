@@ -102,7 +102,8 @@ q('.info .back').onclick = () => photo(index-1);
 q('.info .forward').onclick = () => photo(index+1);
 if (video) q('#watch').onclick = () => {
   if (!viewer.showModal) { location.href = video.src; return; }
-  label.textContent = 'Gameplay  /  Opening districts';
+  label.textContent = video.getAttribute('aria-label');
+  if (!video.poster && video.dataset.poster) video.poster = video.dataset.poster;
   q('.original').hidden = true;
   still.hidden = info.hidden = true;
   video.hidden = false;
