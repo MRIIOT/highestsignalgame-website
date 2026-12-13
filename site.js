@@ -1,16 +1,28 @@
 const q = s => document.querySelector(s);
 const nav = q('#nav');
 const menu = q('#menu');
-const toggle = active => {
-  menu.setAttribute('aria-expanded', active);
-  nav.classList.toggle('open', active);
-  menu.querySelector('use').setAttribute('href', active ? '#i-close' : '#i-menu');
-};
-menu.onclick = () => toggle(!nav.classList.contains('open'));
-document.addEventListener('click', e => {
-  if (!menu.contains(e.target)) toggle(false);
-});
-const links = [...nav.querySelectorAll('a[href^="#"]')];
+if (menu) {
+  const toggle = open => {
+    menu.setAttribute('aria-expanded', String(open));
+    nav.classList.toggle('open', open);
+    menu.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+    if (open) nav.querySelector('a').focus({preventScroll:true});
+  };
+  menu.onclick = () => toggle(!nav.classList.contains('open'));
+  document.addEventListener('click', e => {
+    if (nav.classList.contains('open') && !menu.contains(e.target)) toggle(false);
+  });
+  document.addEventListener('focusin', e => {
+    if (nav.classList.contains('open') && !menu.contains(e.target) && !nav.contains(e.target)) toggle(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !nav.classList.contains('open')) return;
+    toggle(false);
+    menu.focus();
+  });
+  matchMedia('(max-width: 890px)').addEventListener('change', () => toggle(false));
+}
+const links = [...document.querySelectorAll('#nav a[href^="#"]')];
 const sections = links.map(a => q(a.hash));
 function activeSection() {
   const position = innerWidth < 760 ? 104 : 150;
@@ -21,8 +33,11 @@ function activeSection() {
     else a.removeAttribute('aria-current');
   });
 }
-window.addEventListener('scroll',activeSection,{passive:true});
-activeSection();
+if (links.length) {
+  window.addEventListener('scroll',activeSection,{passive:true});
+  window.addEventListener('resize',activeSection);
+  activeSection();
+}
 
 const viewer = q('#viewer');
 const video = viewer.querySelector('video');
@@ -38,7 +53,7 @@ let currentView = 0;
 let photos = frames;
 const wrap = n => (n + photos.length) % photos.length;
 const number = n => String(n + 1).padStart(2,'0');
-const advance = () => frames[1].offsetLeft - frames[0].offsetLeft;
+const advance = () => rail.clientWidth;
 function scrollShots(by) {
   const max = rail.scrollWidth - rail.clientWidth;
   const next = Math.round(rail.scrollLeft / advance()) + by;
@@ -98,14 +113,45 @@ if (rail) {
   q('.gallery .back').onclick = () => scrollShots(-1);
   q('.gallery .forward').onclick = () => scrollShots(1);
 }
-q('.info .back').onclick = () => photo(index-1);
-q('.info .forward').onclick = () => photo(index+1);
+if (info) {
+  q('.info .back').onclick = () => photo(index-1);
+  q('.info .forward').onclick = () => photo(index+1);
+}
+const music = q('#music');
+let resumeTrack = false;
+if (music) {
+  const tuner = q('#sound');
+  const update = () => {
+    tuner.setAttribute('aria-pressed', String(!music.paused));
+    tuner.setAttribute('aria-label', (music.paused ? 'Play' : 'Pause') + ' Danger from the game soundtrack');
+    tuner.querySelector('.vinyl use').setAttribute('href', music.paused ? '#i-play' : '#i-pause');
+  };
+  music.addEventListener('playing',update);
+  music.addEventListener('pause',update);
+  tuner.onclick = async () => {
+    if (!music.paused) { music.pause(); return; }
+    try { await music.play(); }
+    catch (e) {
+      if (e.name !== 'AbortError') {
+        tuner.querySelector('.track').textContent = 'Audio unavailable';
+        tuner.disabled = true;
+      }
+    }
+  };
+  addEventListener('pagehide', () => { resumeTrack = false; music.pause(); update(); });
+}
 if (video) q('#watch').onclick = () => {
   if (!viewer.showModal) { location.href = video.src; return; }
   label.textContent = video.getAttribute('aria-label');
   if (!video.poster && video.dataset.poster) video.poster = video.dataset.poster;
-  q('.original').hidden = true;
-  still.hidden = info.hidden = true;
+  if (info) {
+    q('.original').hidden = true;
+    still.hidden = info.hidden = true;
+  }
+  if (music && !music.paused) {
+    resumeTrack = true;
+    music.pause();
+  }
   video.hidden = false;
   viewer.showModal();
   video.play().catch(() => { /* Native controls remain available. */ });
@@ -114,6 +160,10 @@ q('.dismiss').onclick = () => viewer.close();
 viewer.addEventListener('close', () => {
   if (!video) return;
   video.pause();
+  if (resumeTrack) {
+    resumeTrack = false;
+    music.play().catch(() => {});
+  }
   if (video.readyState) video.currentTime=0;
 });
 viewer.addEventListener('click',e => {
@@ -130,11 +180,10 @@ function handleSwipe(element, go) {
     if (Math.abs(dx) > Math.max(55, 1.5 * Math.abs(dy))) go(-Math.sign(dx));
   },{passive:true});
 }
-handleSwipe(still, step => photo(index + step));
+if (still) handleSwipe(still, step => photo(index + step));
 if (mainShot) handleSwipe(mainShot, step => setView(currentView + step));
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') toggle(false);
-  if (!viewer.open || still.hidden) return;
+  if (!viewer.open || !still || still.hidden) return;
   if (e.key === 'ArrowLeft') photo(index - 1);
   if (e.key === 'ArrowRight') photo(index + 1);
 });

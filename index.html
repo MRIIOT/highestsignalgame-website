@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Highest Signal — Board game & PC game</title>
   <meta name="description" content="Take on a city run by AI. Explore Highest Signal as a cooperative board game for 1–4 players or a single-player tactical game for Windows.">
-  <meta name="theme-color" content="#080b0d">
+  <meta name="theme-color" content="#080f13">
   <link rel="canonical" href="https://highestsignal.link/">
   <meta property="og:url" content="https://highestsignal.link/">
   <meta property="og:title" content="Highest Signal — Board game & PC game">
@@ -17,43 +17,74 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="preload" href="assets/duo.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=2">
-  <link rel="preload" href="assets/tabletop/cover.webp" as="image">
+  <link rel="preload" href="assets/operations.webp" as="image">
+  <link rel="stylesheet" href="site.css?v=4">
+  <script src="site.js?v=4" defer></script>
 </head>
-<body>
-<main class="formats">
-  <div class="masthead">
-    <h1><img src="assets/masthead.svg" width="850" height="104" alt="Highest Signal"></h1>
-    <p>Choose your format</p>
+<body class="start">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2"/><path d="M10 8v8m4-8v8" stroke-width="2.6"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2"/><path fill="currentColor" stroke="none" d="M9.25 7.4 17 12l-7.75 4.6Z"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
+</svg>
+<main class="landing">
+  <div class="key-art" aria-hidden="true">
+    <img class="agents" width="1672" height="941" src="assets/operations.webp" fetchpriority="high" alt="">
+    <img class="table" src="assets/tabletop/cover.webp" fetchpriority="low" alt="">
   </div>
-  <a class="format tabletop-link" href="board-game/">
-    <img class="cover" alt="" src="assets/tabletop/cover.webp" fetchpriority="high">
-    <div class="format-copy">
-      <svg aria-hidden="true" viewBox="0 0 32 32" class="format-icon">
+  <div class="console">
+    <div class="ident"><svg class="antenna" aria-hidden="true" viewBox="0 0 42 40"><path d="M2 6l13 13v20M21 1v22M40 6 27 19v20" fill="none" stroke="currentColor" stroke-width="4"/></svg> Syndicate <span>/</span> Operations</div>
+    <h1 class="title" aria-label="Highest Signal">
+      <svg aria-hidden="true" viewBox="0 0 464 199" role="presentation">
+        <g transform="skewX(-8)">
+          <text textLength="403" lengthAdjust="spacingAndGlyphs" x="30" y="91" font-size="126">HIGHEST</text>
+          <text textLength="382" lengthAdjust="spacingAndGlyphs" x="21" y="192" font-size="132" class="signal">SIGNAL</text>
+        </g>
+        <path fill="var(--amber)" d="M393 192l19-89h12l-19 89zM412 192l19-89h12l-19 89zM431 192l19-89h12l-19 89z"/>
+      </svg>
+    </h1>
+    <p class="motto">Take the city before it takes you.</p>
+    <nav class="formats" aria-label="Choose your game">
+      <a class="format pc-link" href="pc-game/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="format-icon">
+        <rect x="2" y="4.5" width="28" height="19" rx="1.5"/><path d="M16 24v4.5M8 28.5h16M2 19.5h28"/>
+      </svg>
+        <strong>PC game</strong>
+        <span>Windows <b>·</b> Single player</span>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg>
+      </a>
+      <a class="format board-link" href="board-game/">
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="format-icon">
         <path d="M16 2 29 9.5v14L16 31 3 23.5v-14L16 2ZM3 9.5 16 17l13-7.5M16 17v14"/>
         <g fill="currentColor" stroke="none"><ellipse cx="16" cy="9.5" rx="2.5" ry="1.5"/>
           <circle cx="7" cy="16" r="1.4"/><circle cx="12" cy="24" r="1.4"/>
           <circle cx="25.5" cy="16" r="1.4"/><circle cx="22.5" cy="20" r="1.4"/><circle cx="19.5" cy="24" r="1.4"/></g>
       </svg>
-      <h2>Board game</h2>
-      <p>1–4 players <span>·</span> Cooperative</p>
-      <span class="explore">Explore <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></span>
-    </div>
-  </a>
-  <a class="format pc-link" href="pc-game/">
-    <img class="cover" alt="" src="assets/duo.webp" width="1860" height="846" fetchpriority="high">
-    <div class="format-copy">
-      <svg aria-hidden="true" viewBox="0 0 32 32" class="format-icon">
-        <rect x="2" y="4.5" width="28" height="19" rx="1.5"/><path d="M16 24v4.5M8 28.5h16M2 19.5h28"/>
-      </svg>
-      <h2>PC game</h2>
-      <p>Single player <span>·</span> Windows</p>
-      <span class="explore">Explore <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></span>
-    </div>
-  </a>
+        <strong>Board game</strong>
+        <span>Co-op <b>·</b> 1–4 players</span>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg>
+      </a>
+    </nav>
+    <button class="play" id="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Watch trailer</button>
+  </div>
+  <button class="tuner" id="sound" type="button" aria-label="Play Danger from the game soundtrack" aria-pressed="false">
+    <span class="vinyl"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></span>
+    <span class="track"><small>Soundtrack</small>Danger</span>
+    <svg class="equalizer" viewBox="0 0 70 28" aria-hidden="true">
+      <path d="M2 11v6" style="--beat:0ms"/><path d="M6 8v12" style="--beat:-170ms"/><path d="M10 5v18" style="--beat:-340ms"/><path d="M14 10v8" style="--beat:-120ms"/><path d="M18 7v14" style="--beat:-290ms"/><path d="M22 1v26" style="--beat:-70ms"/><path d="M26 6v16" style="--beat:-240ms"/><path d="M30 9v10" style="--beat:-20ms"/><path d="M34 11v6" style="--beat:-190ms"/><path d="M38 8v12" style="--beat:-360ms"/><path d="M42 4v20" style="--beat:-140ms"/><path d="M46 1v26" style="--beat:-310ms"/><path d="M50 10v8" style="--beat:-90ms"/><path d="M54 5v18" style="--beat:-260ms"/><path d="M58 8v12" style="--beat:-40ms"/><path d="M62 6v16" style="--beat:-210ms"/><path d="M66 11v6" style="--beat:-380ms"/>
+    </svg>
+  </button>
+  <audio id="music" preload="none" src="assets/media/danger.mp3" loop></audio>
 </main>
+<dialog id="viewer" aria-labelledby="viewer-title">
+  <div class="bar">
+    <strong id="viewer-title"></strong>
+    <button class="square dismiss" aria-label="Close viewer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
+  </div>
+  <video hidden controls playsinline preload="none" data-poster="assets/media/danger-cover.png" src="assets/media/danger-trailer.mp4" aria-label="Highest Signal trailer"></video>
+</dialog>
 </body>
 </html>

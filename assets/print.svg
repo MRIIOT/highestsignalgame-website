@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 130" preserveAspectRatio="none">
+<defs><pattern id="grain" patternUnits="userSpaceOnUse" width="29" height="43">
+  <rect width="29" height="43" fill="white"/><path stroke="black" opacity=".24" stroke-width=".5" d="M6 28l5-1M16 6l3-1M25 39l2-.5"/>
+</pattern><mask id="cut"><rect width="230" height="130" fill="url(#grain)"/>
+<path fill="none" stroke="black" opacity=".6" stroke-width=".45" d="M4 18l17-3 4 .3 4-1M212 57l6-1m1 0 10-2M55 62l34-8M83 21l10-2m1-.2 15-2M102 111l23-4M174 33l5-.5m1.5-.2 6-1M6 88l22-3M156 92l10-2M111 39l4-1"/></mask></defs>
+<rect width="230" height="130" fill="white" mask="url(#cut)"/></svg>
