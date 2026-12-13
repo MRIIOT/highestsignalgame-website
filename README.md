@@ -1,8 +1,10 @@
 # Highest Signal
 
-[Visit the site](https://highestsignal.link/) · [Download for Windows x64](https://github.com/MRIIOT/highestsignalgame-website/releases/latest/download/HighestSignal.exe) · [See releases](https://github.com/MRIIOT/highestsignalgame-website/releases)
+[Highest Signal](https://highestsignal.link/) · [Board game](https://highestsignal.link/board-game/) · [PC game](https://highestsignal.link/pc-game/) · [Download for Windows x64](https://github.com/MRIIOT/highestsignalgame-website/releases/latest/download/HighestSignal.exe) · [See releases](https://github.com/MRIIOT/highestsignalgame-website/releases)
 
-Lead Vesper and Kiln through 14 missions in a city controlled by an AI. Play in real time or use action points to plan each turn. The game runs offline by default. Optional City Intelligence features use your own Gemini API key.
+Explore the Rain Register v0.3 tabletop set for 1–4 players. Choose four agents, steal the Founder’s archive and bring it back to Dock 7 before the tower collapses.
+
+On PC, lead Vesper and Kiln through 14 missions in a city controlled by an AI. Play in real time or use action points to plan each turn. The game runs offline by default. Optional City Intelligence features use your own Gemini API key.
 
 This repository contains the public site and Windows releases. The game source is maintained separately.
 

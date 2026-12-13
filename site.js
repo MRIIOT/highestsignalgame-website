@@ -10,7 +10,7 @@ menu.onclick = () => toggle(!nav.classList.contains('open'));
 document.addEventListener('click', e => {
   if (!menu.contains(e.target)) toggle(false);
 });
-const links = [...nav.children];
+const links = [...nav.querySelectorAll('a[href^="#"]')];
 const sections = links.map(a => q(a.hash));
 function activeSection() {
   const position = innerWidth < 760 ? 104 : 150;
@@ -30,8 +30,7 @@ const still = viewer.querySelector('.still');
 const info = viewer.querySelector('.info');
 const label = q('#viewer-title');
 const rail = q('.scroller');
-const frames = [...rail.children];
-const count = frames.length;
+const frames = rail ? [...rail.children] : [];
 let index = 0;
 const tabletop = [...document.querySelectorAll('.views a')];
 const mainShot = q('.table-image');
@@ -48,7 +47,7 @@ function scrollShots(by) {
   if (by < 0 && rail.scrollLeft <= 2) left = max;
   rail.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
-rail.addEventListener('scroll', () => {
+rail?.addEventListener('scroll', () => {
   q('.counter strong').textContent = number(Math.round(rail.scrollLeft/advance()));
 },{passive:true});
 function setView(n) {
@@ -59,7 +58,7 @@ function setView(n) {
   mainShot.href = slide.href;
   mainShot.querySelector('img').src = slide.href;
   mainShot.querySelector('img').alt = slide.dataset.alt;
-  q('#table-view').textContent = number(currentView) + ' / 06  ' + slide.title;
+  q('#table-view').textContent = number(currentView) + ' / ' + String(tabletop.length).padStart(2,'0') + '  ' + slide.title;
 }
 tabletop.forEach((slide,i) => {
   slide.onclick = e => {
@@ -68,7 +67,7 @@ tabletop.forEach((slide,i) => {
     setView(i);
   };
 });
-mainShot.onclick = e => {
+if (mainShot) mainShot.onclick = e => {
   if (e.metaKey || e.ctrlKey || e.shiftKey || !viewer.showModal) return;
   e.preventDefault();
   photo(currentView, tabletop);
@@ -84,7 +83,7 @@ function photo(n, group = photos) {
   q('.original').href = frame.href;
   still.alt = frame.dataset.alt || frame.querySelector('img').alt;
   info.querySelector('p').textContent = frame.dataset.desc;
-  video.hidden = true;
+  if (video) video.hidden = true;
   still.hidden = info.hidden = false;
   if (!viewer.open) viewer.showModal();
 }
@@ -95,11 +94,13 @@ for (const [i,frame] of frames.entries()) {
     photo(i, frames);
   };
 }
-q('.gallery .back').onclick = () => scrollShots(-1);
-q('.gallery .forward').onclick = () => scrollShots(1);
+if (rail) {
+  q('.gallery .back').onclick = () => scrollShots(-1);
+  q('.gallery .forward').onclick = () => scrollShots(1);
+}
 q('.info .back').onclick = () => photo(index-1);
 q('.info .forward').onclick = () => photo(index+1);
-q('#watch').onclick = () => {
+if (video) q('#watch').onclick = () => {
   if (!viewer.showModal) { location.href = video.src; return; }
   label.textContent = 'Gameplay  /  Opening districts';
   q('.original').hidden = true;
@@ -110,6 +111,7 @@ q('#watch').onclick = () => {
 };
 q('.dismiss').onclick = () => viewer.close();
 viewer.addEventListener('close', () => {
+  if (!video) return;
   video.pause();
   if (video.readyState) video.currentTime=0;
 });
@@ -128,10 +130,10 @@ function handleSwipe(element, go) {
   },{passive:true});
 }
 handleSwipe(still, step => photo(index + step));
-handleSwipe(mainShot, step => setView(currentView + step));
+if (mainShot) handleSwipe(mainShot, step => setView(currentView + step));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') toggle(false);
-  if (!viewer.open || !video.hidden) return;
+  if (!viewer.open || still.hidden) return;
   if (e.key === 'ArrowLeft') photo(index - 1);
   if (e.key === 'ArrowRight') photo(index + 1);
 });
