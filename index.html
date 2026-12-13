@@ -20,8 +20,9 @@
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/operations.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script src="soundtrack.js?v=1" defer></script>
+  <script src="site.js?v=5" defer></script>
 </head>
 <body class="start">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -70,14 +71,16 @@
     </nav>
     <button class="play" id="watch" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg>Watch trailer</button>
   </div>
-  <button class="tuner" id="sound" type="button" aria-label="Play Danger from the game soundtrack" aria-pressed="false">
-    <span class="vinyl"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></span>
-    <span class="track"><small>Soundtrack</small>Danger</span>
-    <svg class="equalizer" viewBox="0 0 70 28" aria-hidden="true">
-      <path d="M2 11v6" style="--beat:0ms"/><path d="M6 8v12" style="--beat:-170ms"/><path d="M10 5v18" style="--beat:-340ms"/><path d="M14 10v8" style="--beat:-120ms"/><path d="M18 7v14" style="--beat:-290ms"/><path d="M22 1v26" style="--beat:-70ms"/><path d="M26 6v16" style="--beat:-240ms"/><path d="M30 9v10" style="--beat:-20ms"/><path d="M34 11v6" style="--beat:-190ms"/><path d="M38 8v12" style="--beat:-360ms"/><path d="M42 4v20" style="--beat:-140ms"/><path d="M46 1v26" style="--beat:-310ms"/><path d="M50 10v8" style="--beat:-90ms"/><path d="M54 5v18" style="--beat:-260ms"/><path d="M58 8v12" style="--beat:-40ms"/><path d="M62 6v16" style="--beat:-210ms"/><path d="M66 11v6" style="--beat:-380ms"/>
-    </svg>
-  </button>
-  <audio id="music" preload="none" src="assets/media/danger.mp3" loop></audio>
+  <div class="tuner" role="group" aria-label="Soundtrack">
+    <button class="vinyl" id="sound" aria-label="Play Danger"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
+    <button class="open-player" data-soundtrack aria-label="Open soundtrack playlist" aria-haspopup="dialog">
+      <span class="track"><small>Soundtrack</small><span id="mini-title">Danger</span></span>
+      <svg class="equalizer" viewBox="0 0 70 28" aria-hidden="true">
+        <path d="M2 11v6" style="--beat:0ms"/><path d="M6 8v12" style="--beat:-170ms"/><path d="M10 5v18" style="--beat:-340ms"/><path d="M14 10v8" style="--beat:-120ms"/><path d="M18 7v14" style="--beat:-290ms"/><path d="M22 1v26" style="--beat:-70ms"/><path d="M26 6v16" style="--beat:-240ms"/><path d="M30 9v10" style="--beat:-20ms"/><path d="M34 11v6" style="--beat:-190ms"/><path d="M38 8v12" style="--beat:-360ms"/><path d="M42 4v20" style="--beat:-140ms"/><path d="M46 1v26" style="--beat:-310ms"/><path d="M50 10v8" style="--beat:-90ms"/><path d="M54 5v18" style="--beat:-260ms"/><path d="M58 8v12" style="--beat:-40ms"/><path d="M62 6v16" style="--beat:-210ms"/><path d="M66 11v6" style="--beat:-380ms"/>
+      </svg>
+      <svg aria-hidden="true" class="icon queue-icon" viewBox="0 0 24 24"><path d="M2 5h20M2 12h12M2 19h12"/><path d="m17 10 6 5.5-6 5.5Z" fill="currentColor" stroke="none"/></svg>
+    </button>
+  </div>
 </main>
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="bar">

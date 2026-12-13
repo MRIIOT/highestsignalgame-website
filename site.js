@@ -119,27 +119,7 @@ if (info) {
 }
 const music = q('#music');
 let resumeTrack = false;
-if (music) {
-  const tuner = q('#sound');
-  const update = () => {
-    tuner.setAttribute('aria-pressed', String(!music.paused));
-    tuner.setAttribute('aria-label', (music.paused ? 'Play' : 'Pause') + ' Danger from the game soundtrack');
-    tuner.querySelector('.vinyl use').setAttribute('href', music.paused ? '#i-play' : '#i-pause');
-  };
-  music.addEventListener('playing',update);
-  music.addEventListener('pause',update);
-  tuner.onclick = async () => {
-    if (!music.paused) { music.pause(); return; }
-    try { await music.play(); }
-    catch (e) {
-      if (e.name !== 'AbortError') {
-        tuner.querySelector('.track').textContent = 'Audio unavailable';
-        tuner.disabled = true;
-      }
-    }
-  };
-  addEventListener('pagehide', () => { resumeTrack = false; music.pause(); update(); });
-}
+addEventListener('pagehide', () => { resumeTrack = false; });
 if (video) q('#watch').onclick = () => {
   if (!viewer.showModal) { location.href = video.src; return; }
   label.textContent = video.getAttribute('aria-label');
