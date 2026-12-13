@@ -33,7 +33,11 @@ const rail = q('.scroller');
 const frames = [...rail.children];
 const count = frames.length;
 let index = 0;
-const wrap = n => (n + count) % count;
+const tabletop = [...document.querySelectorAll('.views a')];
+const mainShot = q('.table-image');
+let currentView = 0;
+let photos = frames;
+const wrap = n => (n + photos.length) % photos.length;
 const number = n => String(n + 1).padStart(2,'0');
 const advance = () => frames[1].offsetLeft - frames[0].offsetLeft;
 function scrollShots(by) {
@@ -47,12 +51,38 @@ function scrollShots(by) {
 rail.addEventListener('scroll', () => {
   q('.counter strong').textContent = number(Math.round(rail.scrollLeft/advance()));
 },{passive:true});
-function photo(n) {
+function setView(n) {
+  currentView = (n + tabletop.length) % tabletop.length;
+  const slide = tabletop[currentView];
+  for (const item of tabletop) item.removeAttribute('aria-current');
+  slide.setAttribute('aria-current','true');
+  mainShot.href = slide.href;
+  mainShot.querySelector('img').src = slide.href;
+  mainShot.querySelector('img').alt = slide.dataset.alt;
+  q('#table-view').textContent = number(currentView) + ' / 06  ' + slide.title;
+}
+tabletop.forEach((slide,i) => {
+  slide.onclick = e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    setView(i);
+  };
+});
+mainShot.onclick = e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || !viewer.showModal) return;
+  e.preventDefault();
+  photo(currentView, tabletop);
+};
+function photo(n, group = photos) {
+  photos = group;
   index = wrap(n);
-  const frame = frames[index];
-  label.textContent = number(index) + '  /  ' + frame.querySelector('img').alt.replace(' gameplay','');
+  const frame = photos[index];
+  if (group === tabletop) setView(index);
+  label.textContent = number(index) + '  /  ' + (frame.title || frame.querySelector('img').alt.replace(' gameplay',''));
   still.src = frame.href;
-  still.alt = frame.querySelector('img').alt;
+  q('.original').hidden = false;
+  q('.original').href = frame.href;
+  still.alt = frame.dataset.alt || frame.querySelector('img').alt;
   info.querySelector('p').textContent = frame.dataset.desc;
   video.hidden = true;
   still.hidden = info.hidden = false;
@@ -62,7 +92,7 @@ for (const [i,frame] of frames.entries()) {
   frame.onclick = e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || !viewer.showModal) return;
     e.preventDefault();
-    photo(i);
+    photo(i, frames);
   };
 }
 q('.gallery .back').onclick = () => scrollShots(-1);
@@ -72,6 +102,7 @@ q('.info .forward').onclick = () => photo(index+1);
 q('#watch').onclick = () => {
   if (!viewer.showModal) { location.href = video.src; return; }
   label.textContent = 'Gameplay  /  Opening districts';
+  q('.original').hidden = true;
   still.hidden = info.hidden = true;
   video.hidden = false;
   viewer.showModal();
@@ -87,12 +118,17 @@ viewer.addEventListener('click',e => {
   const r = viewer.getBoundingClientRect();
   if(e.clientY < r.top || e.clientY > r.bottom || e.clientX < r.left || e.clientX > r.right) viewer.close();
 });
-let start;
-still.ontouchstart = e => { start = e.touches[0].clientX; };
-still.ontouchend = e => {
-  const dx = e.changedTouches[0].clientX - start;
-  if (Math.abs(dx) > 60) photo(index - Math.sign(dx));
-};
+function handleSwipe(element, go) {
+  let start;
+  element.addEventListener('touchstart', e => { start = e.touches[0]; },{passive:true});
+  element.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(55, 1.5 * Math.abs(dy))) go(-Math.sign(dx));
+  },{passive:true});
+}
+handleSwipe(still, step => photo(index + step));
+handleSwipe(mainShot, step => setView(currentView + step));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') toggle(false);
   if (!viewer.open || !video.hidden) return;

@@ -42,6 +42,7 @@
       <a href="#overview" aria-current="location">Overview</a>
       <a href="#gameplay">Gameplay</a>
       <a href="#city">City AI</a>
+      <a href="#board-game">Board game</a>
       <a href="#faq">FAQ</a>
     </nav>
     <a href="https://github.com/MRIIOT/highestsignalgame-website/releases/latest/download/HighestSignal.exe" class="top-download"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-download"/></svg>Download</a>
@@ -99,6 +100,43 @@
       </div>
     </div>
   </section>
+  <section class="tabletop section" id="board-game" aria-labelledby="table-title">
+    <div class="wrap">
+      <div class="heading">
+        <h2 id="table-title">Board game</h2>
+        <span class="table-version">Rain Register &nbsp;/&nbsp; v0.3</span>
+      </div>
+      <div class="table-layout">
+        <figure class="table-gallery">
+          <a class="table-image" href="assets/tabletop/set.webp" aria-label="Enlarge board game render">
+            <img loading="lazy" src="assets/tabletop/set.webp" width="2560" height="1504" alt="Highest Signal set laid out with the box, board, decks, player cards, tokens, dice and booklets.">
+            <span class="expand"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></span>
+          </a>
+          <div class="views" role="group" aria-label="Board game views">
+            <a href="assets/tabletop/set.webp" aria-label="Full set" title="Full set" data-alt="Highest Signal set laid out with the box, board, decks, player cards, tokens, dice and booklets." data-desc="Rain Register v0.3 · The complete tabletop game set up for four agents." aria-current="true"><img loading="lazy" src="assets/tabletop/set-thumb.webp" alt="" width="256" height="150"></a>
+            <a href="assets/tabletop/box.webp" aria-label="Box & booklets" title="Box & booklets" data-alt="The Rain Register game box and matching rules booklet on a dark table." data-desc="The 9½-inch box, rulebook, quick-start guide and archive play examples."><img loading="lazy" src="assets/tabletop/box-thumb.webp" alt="" width="256" height="150"></a>
+            <a href="assets/tabletop/districts.webp" aria-label="District board" title="District board" data-alt="The twelve districts of the tower with the Heat and Collapse tracks above them." data-desc="Start at Dock 7. Hold three key districts to breach Founder’s Tower."><img loading="lazy" src="assets/tabletop/districts-thumb.webp" alt="" width="256" height="150"></a>
+            <a href="assets/tabletop/squad.webp" aria-label="Operatives" title="Operatives" data-alt="Vesper, Kiln, Moth and Relay agent cards beside the matching discs at Dock 7." data-desc="Build your crew from eight agents, each with a matching portrait token."><img loading="lazy" src="assets/tabletop/squad-thumb.webp" alt="" width="256" height="150"></a>
+            <a href="assets/tabletop/decks.webp" aria-label="Cards" title="Cards" data-alt="City, Directive, Implant and Agent decks with three implants revealed." data-desc="The City deck drives the opposition. Directives offer rewards that can put the mission at risk."><img loading="lazy" src="assets/tabletop/decks-thumb.webp" alt="" width="256" height="150"></a>
+            <a href="assets/tabletop/dice.webp" aria-label="Dice & tokens" title="Dice & tokens" data-alt="Three ivory dice, credit discs and stacked damage tokens beside the Reactor." data-desc="Three six-sided dice resolve actions. The crew shares credits and tracks damage on agent cards."><img loading="lazy" src="assets/tabletop/dice-thumb.webp" alt="" width="256" height="150"></a>
+          </div>
+          <figcaption><span>3D render</span><span id="table-view" aria-live="polite">01 / 06 &nbsp; Full set</span></figcaption>
+        </figure>
+        <div class="table-copy">
+          <div class="eyebrow">Cooperative · 1–4 players</div>
+          <h3>Steal the <br>Founder’s archive<span>.</span></h3>
+          <p>Choose four agents and enter the tower at Dock 7. Steal the archive, power it at the Reactor and decrypt it at Data Core. Get it back to the dock before the tower collapses.</p>
+          <p>Most implants raise your Signal. Draw <em>Override</em> and the City can turn your loudest agent against everyone in their district.</p>
+          <dl class="contents">
+            <div><dt>Districts</dt><dd>12</dd></div>
+            <div><dt>Cards</dt><dd>72</dd></div>
+            <div><dt>Tokens</dt><dd>89</dd></div>
+            <div><dt>Dice</dt><dd>3</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="faq section" id="faq">
     <div class="wrap faq-grid"><h2>FAQ</h2>
       <div class="questions">
@@ -126,6 +164,7 @@
 <dialog id="viewer" aria-labelledby="viewer-title">
   <div class="bar">
     <strong id="viewer-title"></strong>
+    <a class="square original" hidden target="_blank" rel="noopener" aria-label="Open full-resolution image in a new tab" title="Open full-resolution image"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-zoom"/></svg></a>
     <button class="square dismiss" aria-label="Close viewer"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
   </div>
   <video hidden controls playsinline preload="none" poster="assets/game/market-atrium.jpg" src="assets/media/gameplay.mp4" aria-label="Gameplay montage with music from the game"></video>
