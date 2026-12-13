@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 216">
+<title>Highest Signal</title>
+<defs>
+<filter id="print" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+<feTurbulence baseFrequency=".81 .98" numOctaves="3" seed="32" stitchTiles="stitch"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  10 0 0 0 -2.1"/>
+<feComposite in2="SourceGraphic" operator="in"/>
+</filter>
+<mask id="wear"><rect width="410" height="216" fill="white" opacity=".89"/><rect width="410" height="216" fill="white" filter="url(#print)"/>
+<path stroke="black" stroke-width=".75" d="M4 32h66m112 0h12m-51 146h124M310 68h77M0 136h32M114 72h22M305 143l48 -1"/>
+<path stroke="black" stroke-width="1.3" d="M25 76h45m-2 0h25M223 55h42m-23 0h36m-65 142h55M379 24h46M0 185h24"/></mask>
+</defs>
+<g mask="url(#wear)" fill="#f4f1e7" fill-rule="evenodd"><g transform="translate(0 0) scale(1 1)"><path transform="translate(0)" d="M0 0H20V41H40V0H60V104H40V60H20V104H0Z"/><path transform="translate(66)" d="M0 0H21V104H0Z"/><path transform="translate(93)" d="M11 0H50L60 10V33H40V18H20V86H40V64H30V47H60V93L49 104H10L0 94V11Z"/><path transform="translate(159)" d="M0 0H20V41H40V0H60V104H40V60H20V104H0Z"/><path transform="translate(225)" d="M0 0H54V18H20V41H49V59H20V86H54V104H0Z"/><path transform="translate(285)" d="M11 0H49L59 10V32H39V18H20V38L59 53V93L48 104H10L0 94V71H20V86H39V66L0 51V11Z"/><path transform="translate(350)" d="M0 0H60V18H40V104H20V18H0Z"/></g><g transform="translate(0 112) scale(0.99 1)"><path transform="translate(0)" d="M11 0H49L59 10V32H39V18H20V38L59 53V93L48 104H10L0 94V71H20V86H39V66L0 51V11Z"/><path transform="translate(65)" d="M0 0H21V104H0Z"/><path transform="translate(92)" d="M11 0H50L60 10V33H40V18H20V86H40V64H30V47H60V93L49 104H10L0 94V11Z"/><path transform="translate(158)" d="M0 0H20L42 56L41 0H60V104H41L18 47L19 104H0Z"/><path transform="translate(224)" d="M0 104L15 0H49L64 104H43L41 84H23L21 104ZM25 66H39L33 16H31Z"/><path transform="translate(294)" d="M0 0H20V86H54V104H0Z"/></g>
+<path fill="#ff512f" d="M353 181h13v35h-13zM373 161h13v55h-13zM393 132h13v84h-13z"/>
+</g></svg>

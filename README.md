@@ -1,6 +1,6 @@
 # Highest Signal
 
-[Visit the site](https://mriiot.github.io/highestsignalgame-website/) · [Download for Windows x64](https://github.com/MRIIOT/highestsignalgame-website/releases/latest/download/HighestSignal.exe) · [See releases](https://github.com/MRIIOT/highestsignalgame-website/releases)
+[Visit the site](https://highestsignal.link/) · [Download for Windows x64](https://github.com/MRIIOT/highestsignalgame-website/releases/latest/download/HighestSignal.exe) · [See releases](https://github.com/MRIIOT/highestsignalgame-website/releases)
 
 Lead Vesper and Kiln through 14 missions in a city controlled by an AI. Play in real time or use action points to plan each turn. The game runs offline by default. Optional City Intelligence features use your own Gemini API key.
 
