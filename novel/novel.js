@@ -6,9 +6,15 @@ function revealBellwether() {
     return;
   }
 
-  // The final frames match the artwork underneath. Always uncover it, even on a stalled connection.
-  const timeout = setTimeout(finish, 6500);
+  // The still is the last video frame. Replace the clip directly, without a dissolve.
+  // Time out a stalled download, not a reveal that is still playing.
+  let timeout = setTimeout(finish, 4000);
+  clip.ontimeupdate = () => {
+    clearTimeout(timeout);
+    timeout = setTimeout(finish, 4000);
+  };
   function finish() {
+    clip.ontimeupdate = null;
     clearTimeout(timeout);
     motion.removeEventListener('change', finish);
     clip.remove();

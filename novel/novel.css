@@ -7,7 +7,7 @@
 .bellwether img,.bellwether video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
 .bellwether:after{content:"";position:absolute;inset:0}
 /* Cover the still with the opening fog while the silent clip buffers. */
-.bellwether video{background:#283b46 url(../assets/novel/fog.webp) center 40%/cover}
+.bellwether video{background:#283b46 url(../assets/novel/fog.webp?v=2) center 40%/cover}
 @media(min-width:681px){
   .bellwether{
     left:54%;right:auto;transform:translateX(-50%);height:100%;aspect-ratio:.84;max-width:78%;
