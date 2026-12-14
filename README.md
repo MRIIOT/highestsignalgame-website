@@ -18,7 +18,9 @@ This repository contains the public site and the four-mission desktop demos. The
 | macOS, Apple silicon and Intel | [HighestSignal-macOS.zip](https://github.com/MRIIOT/highestsignalgame-website/releases/latest/download/HighestSignal-macOS.zip) | Unzip and move the app to Applications. This ad hoc signed build lacks Apple notarization, so macOS may block it. |
 | Linux x86-64 | [HighestSignal-Linux.tar.gz](https://github.com/MRIIOT/highestsignalgame-website/releases/latest/download/HighestSignal-Linux.tar.gz) | Extract the archive and launch the game from the extracted folder. |
 
-On macOS and Linux, Gemini keys last only for the current session. Check the [latest release notes](https://github.com/MRIIOT/highestsignalgame-website/releases/latest) for SHA-256 checksums.
+Both editions start in fullscreen. Switch between fullscreen and windowed mode with **Alt+Enter** on Windows and Linux or **Control+Command+F** on macOS.
+
+On macOS and Linux, Gemini keys last only for the current session. Check the [latest release notes](https://github.com/MRIIOT/highestsignalgame-website/releases/latest) for the demo’s SHA-256 checksums. The private download page lists checksums for the full game.
 
 ## Website
 
