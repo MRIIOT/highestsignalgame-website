@@ -1,0 +1,82 @@
+name: Verify desktop preview
+run-name: Verify ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Desktop release tag
+        required: true
+        type: string
+      manifest:
+        description: SHA-256 of the local SHA256SUMS.txt
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  launch:
+    name: ${{ matrix.runner }}
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            file: HighestSignal.exe
+          - runner: ubuntu-24.04
+            file: HighestSignal-Linux.tar.gz
+          - runner: macos-15-intel
+            file: HighestSignal-macOS.zip
+          - runner: macos-15
+            file: HighestSignal-macOS.zip
+    runs-on: ${{ matrix.runner }}
+    env:
+      PACKAGE: ${{ matrix.file }}
+    steps:
+      - name: Fetch the specified preview and its checksums
+        shell: bash
+        env:
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$TAG" =~ ^desktop-preview-[0-9]+$ ]] || exit 1
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p "$PACKAGE" -p SHA256SUMS.txt
+      - name: Verify package and run 120 frames offline
+        shell: python
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+        run: |
+          import hashlib, os, platform, subprocess
+          from pathlib import Path
+
+          manifest = Path("SHA256SUMS.txt").read_bytes()
+          if hashlib.sha256(manifest).hexdigest() != os.environ["MANIFEST"]:
+              raise SystemExit("Release manifest differs from the local build")
+          hashes = {name: value for value, name in (line.split() for line in manifest.decode().splitlines())}
+          archive = Path(os.environ["PACKAGE"])
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != hashes[archive.name]:
+              raise SystemExit("Wrong package digest")
+          print(platform.platform(), platform.machine(), archive.name, hashes[archive.name], flush=True)
+          prefix = []
+          if platform.system() == "Darwin":
+              subprocess.run(["ditto", "-x", "-k", archive, "."], check=True)
+              app = Path("Highest Signal.app")
+              subprocess.run(["codesign", "--verify", "--deep", "--strict", "--verbose=2", app], check=True)
+              exe = app / "Contents/MacOS/Highest Signal"
+              subprocess.run(["lipo", "-verify_arch", "arm64", "x86_64", exe], check=True)
+          elif platform.system() == "Linux":
+              subprocess.run(["tar", "-xzf", archive], check=True)
+              exe = Path("HighestSignal/HighestSignal.x86_64")
+              prefix = ["xvfb-run", "-a"]
+          else:
+              exe = archive
+          log = Path("smoke.log").resolve()
+          args = ["--resolution", "1280x720"] if prefix else ["--headless"]
+          result = subprocess.run([*prefix, exe.resolve(), *args, "--audio-driver", "Dummy",
+                                   "--log-file", log, "--quit-after", "120"], timeout=100)
+          text = log.read_text(encoding="utf-8")
+          print(text)
+          if result.returncode or "Godot Engine" not in text or "ERROR:" in text:
+              raise SystemExit("Game startup failed")
