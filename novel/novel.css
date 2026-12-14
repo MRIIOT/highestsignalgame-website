@@ -3,12 +3,18 @@
 .topbar:after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:var(--amber);transform-origin:left;transform:scaleX(var(--progress,0))}
 .novel .top-download:hover:before,.novel .download:hover:before{background:var(--amber)}
 #overview{isolation:isolate;position:relative;background:linear-gradient(90deg,#071013,#0e1d22 66%,#071013)}
+.bellwether{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none}
+.bellwether img,.bellwether video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.bellwether:after{content:"";position:absolute;inset:0}
+/* Cover the still with the opening fog while the silent clip buffers. */
+.bellwether video{background:#283b46 url(../assets/novel/fog.webp) center 40%/cover}
 @media(min-width:681px){
-  #overview:before{
-    content:"";position:absolute;z-index:-1;left:54%;transform:translateX(-50%);height:100%;aspect-ratio:.84;max-width:78%;
-    background:linear-gradient(0deg,#071013,transparent 19%),linear-gradient(90deg,#071013e6,transparent 55%,#07101366),url(../assets/novel/bellwether.webp) center 26%/auto 154% no-repeat;
+  .bellwether{
+    left:54%;right:auto;transform:translateX(-50%);height:100%;aspect-ratio:.84;max-width:78%;
     mask-image:linear-gradient(90deg,transparent,#000 47%,#000 68%,transparent)
   }
+  .bellwether img,.bellwether video{height:154%;top:calc(-54% * .26)}
+  .bellwether:after{background:linear-gradient(0deg,#071013,transparent 19%),linear-gradient(90deg,#071013e6,transparent 55%,#07101366)}
 }
 .jacket{display:flex;align-items:center;justify-content:space-between;max-width:1280px;padding:clamp(40px,7svh,95px) 4%}
 .blurb{width:59%;padding-right:24px}
@@ -49,7 +55,7 @@
   .jacket{padding-inline:2%}
 }
 @media(max-width:680px){
-  #overview{background:linear-gradient(0deg,#071013,transparent 26%,#07101333 64%,#07101399),linear-gradient(90deg,#071013bb,transparent),url(../assets/novel/bellwether.webp) center 40%/cover}
+  .bellwether:after{background:linear-gradient(0deg,#071013,transparent 26%,#07101333 64%,#07101399),linear-gradient(90deg,#071013bb,transparent)}
   .jacket{flex-direction:column;gap:36px;padding:38px 1%}
   .blurb{width:100%;padding:0;text-align:center}
   .blurb .eyebrow{justify-content:center}

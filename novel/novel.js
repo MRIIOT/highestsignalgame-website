@@ -1,3 +1,27 @@
+function revealBellwether() {
+  const clip = document.querySelector('.bellwether video');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  if (motion.matches || navigator.connection?.saveData || location.hash === '#chapter-1') {
+    clip.remove();
+    return;
+  }
+
+  // The final frames match the artwork underneath. Always uncover it, even on a stalled connection.
+  const timeout = setTimeout(finish, 6500);
+  function finish() {
+    clearTimeout(timeout);
+    motion.removeEventListener('change', finish);
+    clip.remove();
+  }
+  motion.addEventListener('change', finish);
+  clip.onended = clip.onerror = finish;
+  clip.muted = true;
+  clip.src = clip.dataset.src;
+  clip.hidden = false;
+  clip.play().catch(finish);
+}
+revealBellwether();
+
 const chapter = document.querySelector('#chapter-1');
 const smaller = document.querySelector('#smaller');
 const larger = document.querySelector('#larger');
