@@ -1,4 +1,4 @@
-HIGHEST SIGNAL  /  Windows preview
+HIGHEST SIGNAL  /  Desktop preview
 Engine and third-party notices
 
 Godot Engine 4.8-stable (official)

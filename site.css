@@ -183,9 +183,21 @@ dialog video,.still{display:block;width:100%;max-height:72dvh;object-fit:contain
 .actions{gap:clamp(18px,1.85vw,36px);margin:32px 0 20px;white-space:nowrap}
 .download{font-size:clamp(16px,1.25vw,23px);height:clamp(54px,4.25vw,84px);padding-inline:1.35em}
 .download .icon{width:1.15em;stroke-width:2.35}
-.spec{font-size:clamp(11px,.86vw,15px);color:var(--dim);gap:11px;letter-spacing:.05em}
-.spec .icon{width:1.18em;height:1.18em}
-.spec b{color:var(--amber)}
+.spec{font-size:clamp(12px,.9vw,15px);color:var(--dim);gap:0 13px;letter-spacing:.05em;flex-wrap:wrap;scroll-margin-top:max(0px,100svh - var(--head) - 210px)}
+.spec span:after{content:"/";margin-left:.85em;color:var(--amber)}
+.spec a{display:flex;align-items:center;justify-content:center;min-height:32px;min-width:44px;color:var(--paper);text-transform:none}
+.spec a strong{font-weight:500;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#79918c}
+.spec a.detected,.spec a:is(:focus-visible,:hover){color:var(--mint)}
+.spec a:is(.detected,:focus-visible,:hover) strong{text-decoration-color:currentColor}
+.spec small{display:none}
+/* With no detected desktop, Download opens all three links, even without JS. */
+.spec:target{display:grid;grid-template-columns:100%;gap:0}
+.spec:target span{padding-bottom:8px;color:var(--amber)}
+.spec:target span:after{content:" / Choose platform";margin:0}
+.spec:target a{min-height:46px;gap:10px;border-top:1px solid var(--wire);font-size:clamp(14px,3.8cqw,19px);letter-spacing:0}
+.spec:target small{display:block;margin-left:auto;text-align:right;color:var(--dim);font-size:clamp(11px,2.8cqw,15px)}
+.spec:target a:after{content:"↓";color:var(--mint);font-size:18px}
+@media(pointer:coarse){.spec a{min-height:44px}}
 .gallery,.table-gallery{position:relative;min-width:0;padding:9px;clip-path:var(--cut);border:1px solid #879088;background:#132122;box-shadow:inset 0 0 0 3px #3c4f4a,inset 0 0 0 4px #0a1215}
 .scroller{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .scroller::-webkit-scrollbar{display:none}
@@ -276,7 +288,7 @@ footer{border-top:1px solid var(--wire)}
  .actions{gap:14px;margin:23px 0 15px}
  .download,.intro .play{font-size:14px;gap:7px}
  .download{padding-inline:15px;height:48px}
- .spec{font-size:10px;gap:8px}
+ .spec{font-size:12px;gap:8px}
  .frame-name{font-size:17px;padding-left:4px}
  .arrows{gap:6px}
  .arrows .square{width:38px}
@@ -316,7 +328,7 @@ footer{border-top:1px solid var(--wire)}
  .eyebrow{grid-column:1}
  .tagline,.actions,.spec{grid-column:2;margin:0}
  .tagline{grid-row:1/3}
- .spec{margin-left:0;font-size:11px}
+ .spec{margin-left:0}
  .actions{justify-content:flex-start}
  .gallery{width:100%}
  .counter{margin-right:10px}
@@ -330,7 +342,7 @@ footer{border-top:1px solid var(--wire)}
  .actions{gap:20px;margin:23px 0 17px}
  .download,.intro .play{font-size:clamp(14px,3vw,17px);gap:8px}
  .download{height:53px;padding:0 18px}
- .spec{font-size:11px;gap:9px}
+ .spec{gap:9px}
  .section{padding-block:48px}
  .hero,.tabletop{padding-top:34px}
  .eyebrow{font-size:12px;gap:11px}
@@ -378,7 +390,7 @@ footer{border-top:1px solid var(--wire)}
  .actions{gap:14px;justify-content:space-between;white-space:nowrap}
  .download,.intro .play{font-size:clamp(13px,3.65vw,16px);gap:6px}
  .download{padding:0 12px}
- .spec{font-size:10px;gap:8px}
+ .spec{gap:8px}
  .frame-name{font-size:15px}
  .arrows{gap:6px}
  .counter{display:none}
@@ -395,7 +407,7 @@ footer{border-top:1px solid var(--wire)}
  .intro .title{width:92%}
  .actions{display:grid;grid-template-columns:1fr;gap:6px;margin:15px 0 10px}
  .intro .play,.download{font-size:16px;justify-content:center}
- .spec{font-size:9.5px;gap:6px;justify-content:center}
+ .spec{font-size:11px;gap:6px}
  .table-gallery figcaption{letter-spacing:0}
  .foot-inner{gap:10px}
  .frame-name{font-size:14px}
@@ -429,7 +441,6 @@ footer{border-top:1px solid var(--wire)}
 @media(max-width:375px){
  .actions{display:flex;gap:4cqw}
  .download{padding-inline:4.3cqw;height:46px}
- .spec{justify-content:start}
 }
 @media(max-width:345px){
  .intro .play,.download{font-size:13px}

@@ -1,4 +1,29 @@
 const q = s => document.querySelector(s);
+const downloads = q('#downloads');
+if (downloads) {
+  // Offer a shortcut on desktop. Keep all choices for phones, iPads and unknown systems.
+  const ua = navigator.userAgent;
+  const platform = navigator.userAgentData?.platform ||
+    ua.match(/Windows NT|Macintosh|Linux/i)?.[0] || navigator.platform || '';
+  const mobile = navigator.userAgentData?.mobile || /Android|iPhone|iPod|iPad|CrOS|Mobile/i.test(ua)
+    || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+  if (!mobile) {
+    let os;
+    if (/^Win/i.test(platform)) os = 'windows';
+    else if (/^Mac/i.test(platform)) os = 'macos';
+    else if (/^Linux/i.test(platform) && !/arm|aarch64|i[3-6]86/i.test(ua + ' ' + platform)) os = 'linux';
+    const build = os && downloads.querySelector(`[data-os="${os}"]`);
+    if (build) {
+      build.classList.add('detected');
+      q('.download .platform').textContent = ' for ' + build.querySelector('strong').textContent;
+      for (const button of document.querySelectorAll('a[href="#downloads"]:is(.download,.top-download)')) {
+        button.href = build.href;
+        button.setAttribute('aria-label',build.getAttribute('aria-label'));
+        button.title = build.title;
+      }
+    }
+  }
+}
 const nav = q('#nav');
 const menu = q('#menu');
 if (menu) {
