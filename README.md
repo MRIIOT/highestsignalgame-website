@@ -6,7 +6,7 @@ Explore the Rain Register tabletop set for 1–4 players. Choose four agents, st
 
 On PC, play Market Atrium, Relay Exchange, Founder’s Tower and Clinic Run for free. The separate full download includes all 14 missions. Play in real time or use action points to plan each turn. The game runs offline by default. Optional City Intelligence features use your own Gemini API key.
 
-[Watch the book trailer](https://highestsignal.link/novel/) or [read Chapter 1, The Girl at the Gate](https://highestsignal.link/novel/#chapter-1).
+Vesper and Kiln have never been allowed to leave Bellwether. When a rescue boat arrives, their orders are to turn it away. [Read Chapter 1, The Girl at the Gate](https://highestsignal.link/novel/#chapter-1).
 
 This repository contains the public site and the four-mission desktop demos. The game source and full downloads are kept separately. Only the demo packages belong in public releases.
 
@@ -26,7 +26,7 @@ GitHub Pages serves the static site from the root of `main`. There’s no build 
 
 ## Novel and store
 
-The chapter is static HTML in `novel/index.html`. The trailer and its English captions are in `assets/novel/`. The reader supports larger text and a paper background.
+The chapter is static HTML in `novel/index.html`. The cover and Bellwether artwork are in `assets/novel/`. The reader supports larger text and a paper background.
 
 The store preview in `site.js` shows the board game ($70 plus $25 for US shipping), full PC game ($5 digital download) and novel ($25 plus $10 for US shipping). Prices also appear on the individual pages. Store links currently open product details. No payments or full-game downloads are available through this site.
 

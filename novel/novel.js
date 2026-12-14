@@ -1,29 +1,3 @@
-const trailer = document.querySelector('.film video');
-const startFilm = document.querySelector('#start-film');
-const soundtrack = document.querySelector('#music');
-
-// The poster doubles as the play button. Native controls work without JS.
-function showPoster() {
-  trailer.controls = false;
-  startFilm.hidden = false;
-}
-showPoster();
-startFilm.onclick = () => {
-  startFilm.hidden = true;
-  trailer.controls = true;
-  trailer.focus({preventScroll:true});
-  trailer.play().catch(() => { /* Native controls remain available. */ });
-};
-trailer.addEventListener('play', () => soundtrack?.pause());
-soundtrack?.addEventListener('play', () => trailer.pause());
-trailer.addEventListener('ended', () => {
-  trailer.load();
-  showPoster();
-});
-addEventListener('hashchange', () => {
-  if (location.hash === '#chapter-1') trailer.pause();
-});
-
 const chapter = document.querySelector('#chapter-1');
 const smaller = document.querySelector('#smaller');
 const larger = document.querySelector('#larger');

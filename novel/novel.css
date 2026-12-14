@@ -17,14 +17,9 @@
 .blurb p{max-width:37ch;font:400 clamp(19px,1.63vw,28px)/1.48 var(--serif);color:#f1eadb;text-wrap:pretty}
 .blurb p+p{margin-top:.85em}
 .blurb a{width:fit-content;margin-top:clamp(24px,3.6svh,48px)}
-.trailer{width:min(38%,clamp(255px,36svh,410px));flex:none}
-.film{position:relative;box-shadow:0 20px 50px #0007,0 0 0 1px #fff2;background:#030709}
-.film video{display:block;width:100%;height:auto;aspect-ratio:9/16}
-#start-film{position:absolute;inset:0;display:grid;place-items:center;width:100%}
-#start-film svg{width:clamp(58px,7svh,80px);height:auto;padding:17px;background:#081215d9;border:1px solid #fff7;border-radius:50%;color:var(--paper);transition:color .2s,background .2s}
-#start-film:is(:hover,:focus-visible) svg{background:var(--paper);color:var(--ink)}
-.trailer figcaption{justify-content:space-between;font-size:12px;padding-top:15px;position:relative}
-.trailer figcaption span{color:var(--amber)}
+.book-cover{position:relative;width:min(38%,clamp(255px,36svh,410px));flex:none;box-shadow:0 20px 50px #0008,0 0 0 1px #fff2}
+.book-cover:after{content:"";position:absolute;inset:0;box-shadow:inset 1px 0 #ffffff40;background:linear-gradient(90deg,#0006,transparent 2%,#0005 3.5%,#fff2 4%,transparent 5.5%)}
+.book-cover img{width:100%}
 #chapter-1{
   --text:#ede8db;--sub:#b3bbb6;--rule:#404b49;--mark:var(--amber);--size:21px;
   padding:clamp(55px,7vw,115px) 0;border-top:1px solid var(--wire);background:#0a1316;color:var(--text)
@@ -63,7 +58,7 @@
   .blurb p{margin-inline:auto;max-width:34ch;font-size:clamp(18px,4.6vw,21px)}
   .blurb p+p{margin-top:.5em}
   .blurb a{margin:24px auto 0;padding-inline:22px}
-  .trailer{width:min(74%,285px)}
+  .book-cover{width:min(74%,285px)}
   #chapter-1{--size:19px}
   .reading-tools{gap:6px;font-size:12px}
   .reading-tools span{margin-right:3px}
