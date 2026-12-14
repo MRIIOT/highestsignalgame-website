@@ -203,50 +203,13 @@ function setupViewer() {
   });
 }
 
-function setupStore() {
-  const root = new URL('.', document.currentScript.src);
-  const products = [
-    { id: 'pc', page: 'pc-game/', title: 'PC game', detail: 'All 14 missions · Digital download', price: 5, art: 'game/operatives.jpg' },
-    { id: 'board', page: 'board-game/', title: 'Board game', detail: 'Rain Register', price: 70, shipping: 25, art: 'tabletop/box-thumb.webp' },
-    { id: 'novel', page: 'novel/', title: 'Novel', detail: 'Print edition', price: 25, shipping: 10, art: 'novel/cover.webp' }
-  ];
-  const bag = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7zm4 3V6a4 4 0 0 1 8 0v4"/></svg>';
-  const store = document.createElement('dialog');
-  store.id = 'store';
-  store.setAttribute('aria-labelledby', 'store-title');
-  store.setAttribute('aria-describedby', 'store-note');
-  store.innerHTML = `
-    <div class="bar">
-      <h2 id="store-title">Store</h2>
-      <button class="square" aria-label="Close store" autofocus>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg>
-      </button>
-    </div>
-    <p id="store-note">Coming soon · USD · US shipping only</p>
-    ${products.map(item => `
-      <a class="product" data-id="${item.id}" href="${new URL(item.page, root)}">
-        <img src="${new URL('assets/' + item.art, root)}" loading="lazy" width="92" height="72" alt="">
-        <div><strong>${item.title}</strong><small>${item.detail}</small>
-          ${item.shipping ? `<small>$${item.shipping} shipping · $${item.price + item.shipping} before tax</small>` : ''}</div>
-        <span>$${item.price}</span>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg>
-      </a>`).join('')}
-    <p class="samples"><a href="${new URL('pc-game/#downloads', root)}">Try the demo</a>
-      <a href="${new URL('novel/#chapter-1', root)}">Read Chapter 1</a></p>`;
-  document.body.append(store);
-  store.querySelector('button').onclick = () => store.close();
+const store = q('#store');
+if (store) {
+  const openStore = q('[data-store]');
+  openStore.hidden = false;
+  openStore.onclick = () => store.showModal();
+  store.querySelector('.square').onclick = () => store.close();
   store.addEventListener('click', e => {
     if (e.target === store || e.target.closest('a')) store.close();
   });
-  for (const button of document.querySelectorAll('[data-store]')) {
-    button.insertAdjacentHTML('afterbegin', bag);
-    button.hidden = false;
-    button.onclick = () => {
-      for (const row of store.querySelectorAll('.product')) {
-        row.classList.toggle('selected', row.dataset.id === button.dataset.store);
-      }
-      store.showModal();
-    };
-  }
 }
-setupStore();

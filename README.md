@@ -28,7 +28,7 @@ GitHub Pages serves the static site from the root of `main`. There’s no build 
 
 The chapter is static HTML in `novel/index.html`. The cover and Bellwether artwork are in `assets/novel/`. The reader supports larger text and a paper background.
 
-The store preview in `site.js` shows the board game ($70 plus $25 for US shipping), full PC game ($5 digital download) and novel ($25 plus $10 for US shipping). Prices also appear on the individual pages. Store links currently open product details. No payments or full-game downloads are available through this site.
+The homepage store and PC game page use the same Stripe Payment Link for the $5 full game. Keep the two checkout URLs in sync. Stripe redirects buyers to their private download page after payment. The download window is 24 hours and the link is delivered in the browser. The board game ($70 plus $25 for US shipping) and print novel ($25 plus $10 for US shipping) remain visible with purchasing disabled.
 
 ## Soundtrack
 

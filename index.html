@@ -20,10 +20,10 @@
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/operations.webp" as="image">
-  <link rel="stylesheet" href="site.css?v=12">
+  <link rel="stylesheet" href="site.css?v=13">
   <link rel="stylesheet" href="signal.css?v=4">
   <script src="soundtrack.js?v=5" defer></script>
-  <script src="site.js?v=10" defer></script>
+  <script src="site.js?v=11" defer></script>
   <script src="signal.js?v=4" defer></script>
 </head>
 <body class="start">
@@ -84,7 +84,9 @@
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg>
       </a>
     </nav>
-    <button class="play store-link" data-store="" aria-haspopup="dialog" hidden>Store</button>
+    <button class="play store-link" data-store aria-controls="store" aria-haspopup="dialog" hidden>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7zm4 3V6a4 4 0 0 1 8 0v4"/></svg>Store
+    </button>
   </div>
   <div class="tuner" role="group" aria-label="Soundtrack">
     <button class="vinyl" id="sound" aria-label="Play Danger"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-play"/></svg></button>
@@ -97,5 +99,30 @@
     </button>
   </div>
 </main>
+<dialog id="store" aria-labelledby="store-title" aria-describedby="store-note">
+  <div class="bar">
+    <h2 id="store-title">Store</h2>
+    <button class="square" aria-label="Close store" autofocus>
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg>
+    </button>
+  </div>
+  <p id="store-note">After checkout, Stripe takes you to your download page. Your link works for 24 hours.</p>
+  <a class="product" data-id="pc" href="https://buy.stripe.com/28EaEW6cN3FYfDq9qu8Ra00" aria-label="Buy the full PC game for 5 US dollars on Stripe">
+    <img src="assets/game/operatives.jpg?v=2" loading="lazy" width="92" height="72" alt="">
+    <div><strong>PC game</strong><small>All 14 missions</small><small>Windows, macOS and Linux</small></div>
+    <span class="price">Buy · $5</span>
+  </a>
+  <button class="product" data-id="board" disabled>
+    <img src="assets/tabletop/box-thumb.webp" loading="lazy" width="92" height="72" alt="">
+    <span><strong>Board game</strong><small>Rain Register · Unavailable</small><small>$25 US shipping</small></span>
+    <span class="price">$70</span>
+  </button>
+  <button class="product" data-id="novel" disabled>
+    <img src="assets/novel/cover.webp" loading="lazy" width="92" height="72" alt="">
+    <span><strong>Novel</strong><small>Print edition · Unavailable</small><small>$10 US shipping</small></span>
+    <span class="price">$25</span>
+  </button>
+  <p class="samples"><a href="pc-game/#downloads">Try the demo</a><a href="novel/#chapter-1">Read Chapter 1</a></p>
+</dialog>
 </body>
 </html>
