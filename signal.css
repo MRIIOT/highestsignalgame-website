@@ -1,5 +1,5 @@
 .key-art{overflow:hidden}
-.key-art .agents,.key-art .table,.key-art .june,.key-art:after,.signal-noise{pointer-events:none}
+.key-art .agents,.key-art .table,.key-art:after,.signal-noise{pointer-events:none}
 .signal-noise{position:absolute;display:block;max-width:none}
 .ghost-pick{position:absolute;padding:0;background:none;transform:translate(-50%,-50%);border:0;border-radius:49%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .ghost-pick:disabled{pointer-events:none}
