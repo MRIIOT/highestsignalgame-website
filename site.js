@@ -207,8 +207,8 @@ function setupStore() {
   const root = new URL('.', document.currentScript.src);
   const products = [
     { id: 'pc', page: 'pc-game/', title: 'PC game', detail: 'All 14 missions · Digital download', price: 5, art: 'game/operatives.jpg' },
-    { id: 'board', page: 'board-game/', title: 'Board game', detail: 'Rain Register · Plus shipping', price: 70, art: 'tabletop/box-thumb.webp' },
-    { id: 'novel', page: 'novel/', title: 'Novel', detail: 'Print edition · Plus shipping', price: 25, art: 'novel/cover.webp' }
+    { id: 'board', page: 'board-game/', title: 'Board game', detail: 'Rain Register', price: 70, shipping: 25, art: 'tabletop/box-thumb.webp' },
+    { id: 'novel', page: 'novel/', title: 'Novel', detail: 'Print edition', price: 25, shipping: 10, art: 'novel/cover.webp' }
   ];
   const bag = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7zm4 3V6a4 4 0 0 1 8 0v4"/></svg>';
   const store = document.createElement('dialog');
@@ -222,11 +222,12 @@ function setupStore() {
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg>
       </button>
     </div>
-    <p id="store-note">Coming soon · Prices in USD</p>
+    <p id="store-note">Coming soon · USD · US shipping only</p>
     ${products.map(item => `
       <a class="product" data-id="${item.id}" href="${new URL(item.page, root)}">
         <img src="${new URL('assets/' + item.art, root)}" loading="lazy" width="92" height="72" alt="">
-        <div><strong>${item.title}</strong><small>${item.detail}</small></div>
+        <div><strong>${item.title}</strong><small>${item.detail}</small>
+          ${item.shipping ? `<small>$${item.shipping} shipping · $${item.price + item.shipping} before tax</small>` : ''}</div>
         <span>$${item.price}</span>
         <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg>
       </a>`).join('')}

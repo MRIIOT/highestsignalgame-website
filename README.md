@@ -28,7 +28,7 @@ GitHub Pages serves the static site from the root of `main`. There’s no build 
 
 The chapter is static HTML in `novel/index.html`. The trailer and its English captions are in `assets/novel/`. The reader supports larger text and a paper background.
 
-The store preview in `site.js` shows the board game ($70), full PC game ($5) and novel ($25). Prices also appear on the individual pages. Store links currently open product details. No payments or full-game downloads are available through this site.
+The store preview in `site.js` shows the board game ($70 plus $25 for US shipping), full PC game ($5 digital download) and novel ($25 plus $10 for US shipping). Prices also appear on the individual pages. Store links currently open product details. No payments or full-game downloads are available through this site.
 
 ## Soundtrack
 
