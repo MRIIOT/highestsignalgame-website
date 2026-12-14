@@ -100,7 +100,7 @@
     }
     buttons[current].setAttribute('aria-label', label);
   }
-  function select(i) {
+  function select(i, position = 0) {
     buttons[current].removeAttribute('aria-current');
     buttons[current].removeAttribute('aria-label');
     current = (i + tracks.length) % tracks.length;
@@ -113,6 +113,8 @@
     progress.max = track.seconds;
     find('.length').textContent = clock(Math.round(track.seconds));
     audio.src = new URL(track.id + '.mp3', media);
+    // A seek made before metadata loads can otherwise carry over to another track.
+    audio.currentTime = position;
     updateTime();
     updateButtons();
     if ('mediaSession' in navigator && 'MediaMetadata' in window) {
@@ -222,11 +224,9 @@
     if (saved?.to !== location.href || Date.now() - saved.at > 15000) return;
     const i = tracks.findIndex(t => t.id === saved.id);
     if (i < 0) return;
-    select(i);
+    select(i, saved.time);
     volume.value = saved.volume * 100;
     volume.oninput();
-    audio.currentTime = saved.time;
-    updateTime();
     if (saved.playing) start();
   });
 })();
