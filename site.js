@@ -11,7 +11,13 @@ if (downloads) {
     let os;
     if (/^Win/i.test(platform)) os = 'windows';
     else if (/^Mac/i.test(platform)) os = 'macos';
-    else if (/^Linux/i.test(platform) && !/arm|aarch64|i[3-6]86/i.test(ua + ' ' + platform)) os = 'linux';
+    else if (/^Linux/i.test(platform)) {
+      // Some browsers report x86_64 in a reduced UA even on ARM machines.
+      const hints = [navigator.platform, platform, ua].join(' ');
+      const x64 = /\b(?:x86[_-]64|amd64|x64)\b/i.test(hints);
+      const otherCPU = /\b(?:arm|aarch|ppc|powerpc|riscv|mips|s390|sparc|loongarch|i[3-6]86|x86(?![_-]64))/i.test(hints);
+      if (x64 && !otherCPU) os = 'linux';
+    }
     const build = os && downloads.querySelector(`[data-os="${os}"]`);
     if (build) {
       build.classList.add('detected');
