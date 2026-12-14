@@ -21,8 +21,10 @@
   <link rel="preload" href="assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="assets/operations.webp" as="image">
   <link rel="stylesheet" href="site.css?v=5">
+  <link rel="stylesheet" href="signal.css?v=1">
   <script src="soundtrack.js?v=2" defer></script>
   <script src="site.js?v=5" defer></script>
+  <script src="signal.js?v=1" defer></script>
 </head>
 <body class="start">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -31,9 +33,13 @@
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
 </svg>
-<main class="landing">
-  <div class="key-art" aria-hidden="true">
+<main class="landing" id="hs-signal" aria-label="Highest Signal">
+  <div class="key-art">
     <img class="agents" width="1672" height="941" src="assets/operations.webp" fetchpriority="high" alt="">
+    <img class="underneath" width="1672" height="941" src="assets/ravagers.webp" fetchpriority="low" alt="" hidden>
+    <canvas class="signal-noise" width="1672" height="941" aria-hidden="true" hidden></canvas>
+    <button type="button" class="ghost-pick" data-face="Vesper" aria-label="Intercept Vesper’s signal" disabled></button>
+    <button type="button" class="ghost-pick" data-face="Kiln" aria-label="Intercept Kiln’s signal" disabled></button>
     <img class="table" src="assets/tabletop/cover.webp" fetchpriority="low" alt="">
   </div>
   <div class="console">
