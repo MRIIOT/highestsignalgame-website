@@ -12,12 +12,16 @@ on:
         required: true
         type: string
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   launch:
     name: ${{ matrix.runner }}
+    if: github.ref == 'refs/heads/main'
+    # Draft downloads require push access. Only pass the token to gh in the
+    # first step. No checkout or token is needed to run the verified binary.
+    permissions:
+      contents: write
     timeout-minutes: 8
     strategy:
       fail-fast: false
@@ -44,7 +48,7 @@ jobs:
           [[ "$TAG" =~ ^desktop-preview-[0-9]+$ ]] || exit 1
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" -p "$PACKAGE" -p SHA256SUMS.txt
       - name: Verify package and run 120 frames offline
-        shell: python
+        shell: python3 {0}
         env:
           MANIFEST: ${{ inputs.manifest }}
         run: |
