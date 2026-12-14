@@ -20,9 +20,9 @@
   <link rel="icon" href="../favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../assets/tabletop/set.webp" as="image">
-  <link rel="stylesheet" href="../site.css?v=7">
-  <script src="../soundtrack.js?v=4" defer></script>
-  <script src="../site.js?v=5" defer></script>
+  <link rel="stylesheet" href="../site.css?v=8">
+  <script src="../soundtrack.js?v=5" defer></script>
+  <script src="../site.js?v=8" defer></script>
 </head>
 <body class="board" id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,6 +42,7 @@
     <nav id="nav" aria-label="Main">
       <a href="#overview" aria-current="location">Overview</a>
       <a href="#how-to-play">How to play</a>
+      <a href="../novel/">Novel <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
       <button class="listen" data-soundtrack aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1M3 12h4v9H5a2 2 0 0 1-2-2zm18 0h-4v9h2a2 2 0 0 0 2-2z"/></svg>Soundtrack</button>
     </nav>
     <button type="button" class="music-toggle" id="sound" aria-label="Play soundtrack" hidden>
@@ -88,6 +89,10 @@
             <div><dt>Tokens</dt><dd>89</dd></div>
             <div><dt>Dice</dt><dd>3</dd></div>
           </dl>
+          <div class="offer">
+            <button class="store-link" data-store="board" aria-haspopup="dialog">Board game · $70</button>
+            <span>Rain Register</span>
+          </div>
         </div>
       </div>
     </div>
@@ -119,6 +124,7 @@
   <div class="wrap foot-inner">
     <a class="brand" href="../" aria-label="Highest Signal home"><svg class="antenna" aria-hidden="true" viewBox="0 0 42 40"><path d="M2 6l13 13v20M21 1v22M40 6 27 19v20" fill="none" stroke="currentColor" stroke-width="4"/></svg><span class="logotype" aria-hidden="true">Highest <em>Signal</em><i></i></span></a>
     <a href="../pc-game/">PC game</a>
+    <a href="../novel/">Novel</a>
     <a href="#top" class="square" aria-label="Back to top"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-up"/></svg></a>
   </div>
 </footer>

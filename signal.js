@@ -6,7 +6,7 @@
   const ctx = surface.getContext('2d');
   if (!ctx) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const board = page.querySelector('.board-link');
+  const alternates = page.querySelectorAll('.board-link, .novel-link');
   const faces = [
     {name: 'Vesper', left: 716, top: 134, cx: 1004, cy: 407, rx: 219, ry: 246, eye: [972,355], accent: '#78ffca', delay: 0},
     {name: 'Kiln', left: 1102, top: 57, cx: 1382, cy: 329, rx: 248, ry: 211, eye: [1465,298], accent: '#ffa342', delay: 65}
@@ -141,7 +141,7 @@
   const hover=matchMedia('(hover:hover)');
   let raf=0,timeout=0,visible=true,step=0,stamp=-Infinity;
   const blocked=()=>document.hidden || !visible || !!document.querySelector('dialog[open]') ||
-    board.matches(':focus-visible') || (hover.matches && board.matches(':hover'));
+    [...alternates].some(link => link.matches(':focus-visible') || (hover.matches && link.matches(':hover')));
   function clear() {
     cancelAnimationFrame(raf); clearTimeout(timeout);
     ctx.clearRect(0,0,W,H); surface.hidden=true;
@@ -205,10 +205,12 @@
     document.querySelectorAll('dialog').forEach(d=>observer.observe(d,{attributes:true,attributeFilter:['open']}));
     document.addEventListener('visibilitychange',resync);
     reduced.addEventListener('change',resync);
-    board.addEventListener('pointerenter',()=>{ if(hover.matches)clear(); });
-    board.addEventListener('pointerleave',()=>setTimeout(queue,40));
-    board.addEventListener('focus',resync);
-    board.addEventListener('blur',()=>setTimeout(queue,40));
+    for (const link of alternates) {
+      link.addEventListener('pointerenter',()=>{ if(hover.matches)clear(); });
+      link.addEventListener('pointerleave',()=>setTimeout(queue,40));
+      link.addEventListener('focus',resync);
+      link.addEventListener('blur',()=>setTimeout(queue,40));
+    }
     queue();
   }
   Promise.all([image.decode(),other.decode()]).then(init).catch(()=>{surface.hidden=true;});

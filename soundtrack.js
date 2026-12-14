@@ -1,4 +1,4 @@
-// Shared by the home screen and both editions. Only load audio on request.
+// Shared by the home screen and all three formats. Only load audio on request.
 (() => {
   const media = new URL('assets/media/', document.currentScript.src);
   const tracks = [
@@ -201,7 +201,7 @@
   // Hand the current song to the next edition in this tab only. A direct
   // visit, a refresh or a shared link must never start music on its own.
   const key = 'hs-soundtrack';
-  const pages = ['.', 'pc-game/', 'board-game/'].map(path => new URL(path, document.currentScript.src).href);
+  const pages = ['.', 'pc-game/', 'board-game/', 'novel/'].map(path => new URL(path, document.currentScript.src).href);
   document.addEventListener('click', e => {
     if (audio.paused && !audio.currentTime && audio.volume === 1 && tracks[current].id === 'danger') return;
     const link = e.target.closest('a');

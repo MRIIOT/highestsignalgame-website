@@ -1,0 +1,71 @@
+/* The jacket and reading view share the site's navigation and controls. */
+.novel{--accent:var(--paper);--serif:Georgia,"Times New Roman",serif}
+.topbar:after{content:"";position:absolute;left:0;bottom:-2px;width:100%;height:2px;background:var(--amber);transform-origin:left;transform:scaleX(var(--progress,0))}
+.novel .top-download:hover:before,.novel .download:hover:before{background:var(--amber)}
+#overview{isolation:isolate;position:relative;background:linear-gradient(90deg,#071013,#0e1d22 66%,#071013)}
+@media(min-width:681px){
+  #overview:before{
+    content:"";position:absolute;z-index:-1;left:54%;transform:translateX(-50%);height:100%;aspect-ratio:.84;max-width:78%;
+    background:linear-gradient(0deg,#071013,transparent 19%),linear-gradient(90deg,#071013e6,transparent 55%,#07101366),url(../assets/novel/bellwether.webp) center 26%/auto 154% no-repeat;
+    mask-image:linear-gradient(90deg,transparent,#000 47%,#000 68%,transparent)
+  }
+}
+.jacket{display:flex;align-items:center;justify-content:space-between;max-width:1280px;padding:clamp(40px,7svh,95px) 4%}
+.blurb{width:59%;padding-right:24px}
+.blurb h1{font:400 clamp(74px,8vw,136px)/.89 var(--serif);letter-spacing:-.055em;margin:.26em 0 .34em -.05em}
+.blurb em{display:block;color:var(--amber)}
+.blurb p{max-width:37ch;font:400 clamp(19px,1.63vw,28px)/1.48 var(--serif);color:#f1eadb;text-wrap:pretty}
+.blurb p+p{margin-top:.85em}
+.blurb a{width:fit-content;margin-top:clamp(24px,3.6svh,48px)}
+.trailer{width:min(38%,clamp(255px,36svh,410px));flex:none}
+.film{position:relative;box-shadow:0 20px 50px #0007,0 0 0 1px #fff2;background:#030709}
+.film video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+#start-film{position:absolute;inset:0;display:grid;place-items:center;width:100%}
+#start-film svg{width:clamp(58px,7svh,80px);height:auto;padding:17px;background:#081215d9;border:1px solid #fff7;border-radius:50%;color:var(--paper);transition:color .2s,background .2s}
+#start-film:is(:hover,:focus-visible) svg{background:var(--paper);color:var(--ink)}
+.trailer figcaption{justify-content:space-between;font-size:12px;padding-top:15px;position:relative}
+.trailer figcaption span{color:var(--amber)}
+#chapter-1{
+  --text:#ede8db;--sub:#b3bbb6;--rule:#404b49;--mark:var(--amber);--size:21px;
+  padding:clamp(55px,7vw,115px) 0;border-top:1px solid var(--wire);background:#0a1316;color:var(--text)
+}
+#chapter-1.paper{background:#f5eedc;--text:#28231b;--sub:#5f5648;--rule:#b0a695;--mark:#9b4408;--accent:#ffb05e}
+#chapter-1:focus{outline:none}
+#chapter-1 :focus-visible{outline-color:currentColor}
+.chapter-heading,.chapter-end{display:grid;justify-items:center;text-align:center;width:90%;margin:auto}
+.chapter-heading .eyebrow{color:var(--mark);gap:18px}
+.chapter-heading .eyebrow:before,.chapter-heading .eyebrow:after{content:"";width:46px;height:1px;background:currentColor;box-shadow:none;transform:none;margin:0}
+#chapter-title{font:400 clamp(38px,5vw,72px)/1.12 var(--serif);text-transform:none;letter-spacing:-.045em;margin:.32em 0 .48em;text-wrap:balance}
+.reading-tools{display:flex;align-items:center;gap:8px;color:var(--sub);font:13px/1.2 var(--mono)}
+.reading-tools span{margin-right:10px}
+.reading-tools button{border:1px solid var(--rule);min-width:42px;height:42px;padding:0 10px}
+.reading-tools button:hover,.reading-tools [aria-pressed=true]{color:var(--text);border-color:var(--mark)}
+.reading-tools button:disabled{opacity:.4;cursor:default}
+.prose{width:min(88%,34em);margin:clamp(38px,4vw,66px) auto 0;font:400 var(--size)/1.68 var(--serif)}
+.prose p+p{text-indent:1.5em}
+.prose p:first-child:first-letter{float:left;font-size:3.55em;line-height:.79;padding:.11em .09em 0 0;color:var(--mark)}
+.prose blockquote{font:500 .75em/1.6 var(--mono);color:var(--mark);text-align:center;padding-block:1em;letter-spacing:.045em;margin:1.7em auto;border-block:1px solid var(--rule)}
+.prose hr{border:none;margin:2.5em auto;width:5em;text-align:center}
+.prose hr:before{content:"*  *  *";color:var(--mark);white-space:pre}
+.chapter-end{margin-top:3.5em;gap:25px}
+.chapter-end span{font:13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sub)}
+.chapter-end a{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:970px){
+  .jacket{padding-inline:2%}
+}
+@media(max-width:680px){
+  #overview{background:linear-gradient(0deg,#071013,transparent 26%,#07101333 64%,#07101399),linear-gradient(90deg,#071013bb,transparent),url(../assets/novel/bellwether.webp) center 40%/cover}
+  .jacket{flex-direction:column;gap:36px;padding:38px 1%}
+  .blurb{width:100%;padding:0;text-align:center}
+  .blurb .eyebrow{justify-content:center}
+  .blurb h1{font-size:clamp(44px,13.2vw,76px);margin:.45em 0}
+  .blurb em{display:inline;margin-left:.04em}
+  .blurb p{margin-inline:auto;max-width:34ch;font-size:clamp(18px,4.6vw,21px)}
+  .blurb p+p{margin-top:.5em}
+  .blurb a{margin:24px auto 0;padding-inline:22px}
+  .trailer{width:min(74%,285px)}
+  #chapter-1{--size:19px}
+  .reading-tools{gap:6px;font-size:12px}
+  .reading-tools span{margin-right:3px}
+  .prose{line-height:1.61}
+}
