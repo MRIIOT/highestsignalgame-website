@@ -63,24 +63,30 @@ jobs:
           if hashlib.sha256(archive.read_bytes()).hexdigest() != hashes[archive.name]:
               raise SystemExit("Wrong package digest")
           print(platform.platform(), platform.machine(), archive.name, hashes[archive.name], flush=True)
-          prefix = []
           if platform.system() == "Darwin":
               subprocess.run(["ditto", "-x", "-k", archive, "."], check=True)
               app = Path("Highest Signal.app")
               subprocess.run(["codesign", "--verify", "--deep", "--strict", "--verbose=2", app], check=True)
               exe = app / "Contents/MacOS/Highest Signal"
-              subprocess.run(["lipo", "-verify_arch", "arm64", "x86_64", exe], check=True)
+              subprocess.run(["lipo", exe, "-verify_arch", "arm64", "x86_64"], check=True)
           elif platform.system() == "Linux":
               subprocess.run(["tar", "-xzf", archive], check=True)
               exe = Path("HighestSignal/HighestSignal.x86_64")
-              prefix = ["xvfb-run", "-a"]
           else:
               exe = archive
-          log = Path("smoke.log").resolve()
-          args = ["--resolution", "1280x720"] if prefix else ["--headless"]
-          result = subprocess.run([*prefix, exe.resolve(), *args, "--audio-driver", "Dummy",
-                                   "--log-file", log, "--quit-after", "120"], timeout=100)
-          text = log.read_text(encoding="utf-8")
-          print(text)
-          if result.returncode or "Godot Engine" not in text or "ERROR:" in text:
-              raise SystemExit("Game startup failed")
+
+          def smoke(filename, frames, *command):
+              log = Path(filename).resolve()
+              try:
+                  result = subprocess.run([*command, "--audio-driver", "Dummy", "--log-file",
+                                           log, "--quit-after", str(frames)], timeout=120)
+              finally:
+                  text = log.read_text(encoding="utf-8") if log.exists() else ""
+                  print(text)
+              if result.returncode or "Godot Engine" not in text or "ERROR:" in text:
+                  raise SystemExit("Game startup failed")
+
+          smoke("smoke.log", 120, exe.resolve(), "--headless")
+          if platform.system() == "Linux":
+              # Also exercise the actual OpenGL renderer using the virtual display.
+              smoke("graphics.log", 12, "xvfb-run", "-a", exe.resolve(), "--resolution", "960x540")
