@@ -20,14 +20,15 @@
   <link rel="icon" href="../favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../assets/game/operatives.jpg?v=2" as="image">
-  <link rel="stylesheet" href="../site.css?v=6">
-  <script src="../soundtrack.js?v=2" defer></script>
+  <link rel="stylesheet" href="../site.css?v=7">
+  <script src="../soundtrack.js?v=3" defer></script>
   <script src="../site.js?v=7" defer></script>
 </head>
 <body id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
 <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2"/><path fill="currentColor" stroke="none" d="M9.25 7.4 17 12l-7.75 4.6Z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.2"/><path d="M10 8v8m4-8v8" stroke-width="2.6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M21 12H4m7 7-7-7 7-7"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20 20 4"/></symbol>
@@ -43,9 +44,15 @@
       <a href="#overview" aria-current="location">Overview</a>
       <a href="#city">City AI</a>
       <a href="#faq">FAQ</a>
-      <button class="listen" data-soundtrack aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1M3 12h4v9H5a2 2 0 0 1-2-2zm18 0h-4v9h2a2 2 0 0 0 2-2z"/></svg>Soundtrack</button>
       <a href="../board-game/">Board game <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
+      <button class="listen" data-soundtrack aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1M3 12h4v9H5a2 2 0 0 1-2-2zm18 0h-4v9h2a2 2 0 0 0 2-2z"/></svg>Soundtrack</button>
     </nav>
+    <button type="button" class="music-toggle" id="sound" aria-label="Play soundtrack" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>
+      <svg class="equalizer" viewBox="0 0 30 24" aria-hidden="true">
+        <path d="M3 9v6" style="--beat:0ms"/><path d="M7 5v14" style="--beat:-180ms"/><path d="M11 8v8" style="--beat:-270ms"/><path d="M15 1v22" style="--beat:-90ms"/><path d="M19 6v12" style="--beat:-330ms"/><path d="M23 4v16" style="--beat:-220ms"/><path d="M27 9v6" style="--beat:-40ms"/>
+      </svg>
+    </button>
     <a href="#downloads" class="top-download"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-download"/></svg>Download</a>
     <button id="menu" class="square" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
   </div>

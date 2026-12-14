@@ -93,7 +93,9 @@
     toggle.setAttribute('aria-label', label);
     toggle.innerHTML = active ? pause : play;
     if (mini) {
-      mini.setAttribute('aria-label', label);
+      const action = (active ? 'Pause' : 'Play') + ' soundtrack · ' + title;
+      mini.setAttribute('aria-label', action);
+      mini.title = action;
       mini.querySelector('use').setAttribute('href', active ? '#i-pause' : '#i-play');
     }
     buttons[current].setAttribute('aria-label', label);
@@ -147,7 +149,10 @@
   buttons.forEach((button,i) => {
     button.onclick = () => i === current ? togglePlay() : playTrack(i);
   });
-  if (mini) mini.onclick = togglePlay;
+  if (mini) {
+    mini.onclick = togglePlay;
+    mini.hidden = false;
+  }
   toggle.onclick = togglePlay;
   find('[data-prev]').onclick = () => playTrack(current-1);
   find('[data-next]').onclick = () => playTrack(current+1);
