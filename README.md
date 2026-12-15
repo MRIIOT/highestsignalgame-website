@@ -6,7 +6,31 @@ Explore the Rain Register tabletop set for 1–4 players. Choose four agents, st
 
 On PC, play Market Atrium, Relay Exchange, Founder’s Tower and Clinic Run for free. The separate full download includes all 14 missions. Play in real time or use action points to plan each turn. The game runs offline by default. Optional City Intelligence features use your own Gemini API key.
 
-Vesper and Kiln have never been allowed to leave Bellwether. When a rescue boat arrives, their orders are to turn it away. [Open the book](https://highestsignal.link/novel/) or go directly to [Chapter 1, The Girl at the Gate](https://highestsignal.link/novel/#chapter-1), [Chapter 2, The Second Sitting](https://highestsignal.link/novel/#chapter-2), [Chapter 3, Someone on Nights](https://highestsignal.link/novel/#chapter-3), or [Chapter 4, The Key Business](https://highestsignal.link/novel/#chapter-4).
+Vesper and Kiln have never been allowed to leave Bellwether. When a rescue boat arrives, their orders are to turn it away. [Open the book](https://highestsignal.link/novel/) or [browse all 17 chapters and the coda](https://highestsignal.link/novel/#chapters).
+
+<details>
+<summary>Direct chapter links</summary>
+
+- [Chapter 1, The Girl at the Gate](https://highestsignal.link/novel/#chapter-1)
+- [Chapter 2, The Second Sitting](https://highestsignal.link/novel/#chapter-2)
+- [Chapter 3, Someone on Nights](https://highestsignal.link/novel/#chapter-3)
+- [Chapter 4, The Key Business](https://highestsignal.link/novel/#chapter-4)
+- [Chapter 5, The Rain Register](https://highestsignal.link/novel/#chapter-5)
+- [Chapter 6, The Town That Moved](https://highestsignal.link/novel/#chapter-6)
+- [Chapter 7, A Quiet Place](https://highestsignal.link/novel/#chapter-7)
+- [Chapter 8, Incoming Mail](https://highestsignal.link/novel/#chapter-8)
+- [Chapter 9, The Founder’s Keys](https://highestsignal.link/novel/#chapter-9)
+- [Chapter 10, The Public Copy](https://highestsignal.link/novel/#chapter-10)
+- [Chapter 11, How to Borrow a Pair of Hands](https://highestsignal.link/novel/#chapter-11)
+- [Chapter 12, Room for One More](https://highestsignal.link/novel/#chapter-12)
+- [Chapter 13, The Last Train](https://highestsignal.link/novel/#chapter-13)
+- [Chapter 14, The First Passenger](https://highestsignal.link/novel/#chapter-14)
+- [Chapter 15, Highest Signal](https://highestsignal.link/novel/#chapter-15)
+- [Chapter 16, The Other Side of the Photograph](https://highestsignal.link/novel/#chapter-16)
+- [Chapter 17, The Keeper’s Entry](https://highestsignal.link/novel/#chapter-17)
+- [Coda, The Shape of Home](https://highestsignal.link/novel/#coda)
+
+</details>
 
 This repository contains the public site and the four-mission desktop demos. The game source and full downloads are kept separately. Only the demo packages belong in public releases.
 
@@ -28,7 +52,7 @@ GitHub Pages serves the static site from the root of `main`. There’s no build 
 
 ## Novel and store
 
-The novel is static HTML in `novel/index.html`. The cover opens to the dedication and the list of published chapters at `#chapters`. To publish another chapter, add a link in `#contents` and an article in `#reader` with a matching `chapter-N` ID and unique heading ID. These links double as bookmarks. Only the targeted article appears, including when JavaScript is off. The cover and Bellwether artwork are in `assets/novel/`. The reader supports text sizing, a paper background, plain-text copying, and read-aloud playback with the browser’s English voices. Keep only chapter text inside `.prose`. Both copy and narration use its paragraphs and blockquotes, with `<hr>` for scene breaks.
+The novel is static HTML in `novel/index.html`. The cover opens to the dedication and the table of contents. Use the arrows on the page or your keyboard to turn the contents pages. Without JavaScript, the full list scrolls. Each chapter and the coda have a permanent link, and only the selected text appears. The cover and Bellwether artwork are in `assets/novel/`. The reader supports text sizing, a paper background, plain-text copying, and read-aloud playback with the browser’s English voices. Keep only chapter text inside `.prose`. Both copy and narration use its paragraphs and blockquotes, with `<hr>` for scene breaks.
 
 The homepage store and PC game page use the same Stripe Payment Link for the $5 full game. Keep the two checkout URLs in sync. Stripe redirects buyers to their private download page after payment. The download window is 24 hours and the link is delivered in the browser. The board game ($70 plus $25 for US shipping) and print novel ($25 plus $10 for US shipping) remain visible with purchasing disabled.
 

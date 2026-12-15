@@ -81,34 +81,55 @@
 }
 .dedication span{display:block;margin-top:.7em;color:var(--gilt)}
 .imprint{position:absolute;top:12%;color:var(--gilt);width:12%}
+/* Every chapter remains a normal link in the scrollable list without JavaScript. */
 .chapter-list{
-  --across:270deg;border-radius:0 5px 5px 0;border-left:0;padding:14% 9% 12% 11%;
-  transition:visibility 0s calc(.92 * var(--turn))
+  --across:270deg;--per-page:4;border-radius:0 5px 5px 0;border-left:0;
+  padding:11% 9% 5% 11%;transition:visibility 0s calc(.92 * var(--turn))
 }
 .chapter-list:before{
   content:"";position:absolute;right:11%;top:-3px;width:8%;height:11%;
   background:linear-gradient(90deg,#83341d,#b7532e 14%,#923718 90%,#72230d);
   clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)
 }
-.chapter-list h2{font:italic 400 clamp(22px,5.5cqw,38px)/1.2 var(--serif);letter-spacing:-.03em;text-transform:none;margin-bottom:.6em}
-.chapter-list ol{width:100%;list-style:none;padding:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#8b5022 transparent}
-.chapter-list li{border-top:1px solid #91683866}
-.chapter-list li:last-child{border-bottom:1px solid #91683866}
-.chapter-list a{position:relative;display:block;padding:.87em .7em .87em .1em;font:clamp(16px,3.75cqw,25px)/1.18 var(--serif);text-wrap:balance}
-.chapter-list small{display:block;color:var(--gilt);font:clamp(10px,2.1cqw,13px)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45em}
-.chapter-list .icon{position:absolute;width:.85em;right:0;top:.76em;color:var(--gilt)}
-.chapter-list a:is(:hover,:focus-visible,[aria-current]){background:#b0652321;color:#723914;outline-color:currentColor;outline-offset:-2px}
-/* Let the titles use the width of a narrow page. The full labels remain accessible. */
+.chapter-list h2{font:italic 400 clamp(22px,5.5cqw,38px)/1.2 var(--serif);letter-spacing:-.03em;text-transform:none;margin-bottom:.38em}
+.chapter-list ol{
+  width:100%;list-style:none;padding:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--gilt) transparent;
+  flex:1;display:flex;flex-direction:column;border-bottom:1px solid #91683866
+}
+.chapter-list li{border-top:1px solid #91683866;display:flex;flex:1 0 auto}
+.chapter-list a{
+  position:relative;display:flex;flex-direction:column;justify-content:center;width:100%;min-height:44px;
+  padding:.28em 1em .28em .2em;font:clamp(16px,3.55cqw,24px)/1.16 var(--serif);text-wrap:balance
+}
+.chapter-list small{color:var(--gilt);font:clamp(10px,2.1cqw,13px)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.22em}
+.chapter-list a .icon{position:absolute;width:.8em;right:3px;top:50%;translate:0 -50%;color:var(--gilt)}
+.chapter-list a:is(:hover,:focus-visible,[aria-current]),.contents-pager button:enabled:is(:hover,:focus-visible){
+  background:#b0652321;color:#723914;outline-color:currentColor;outline-offset:-1px;outline-width:1px
+}
+.contents-pager{
+  width:calc(100% + 12px);display:grid;align-items:center;grid-template-columns:44px 1fr 44px;
+  color:var(--gilt);font:clamp(11px,2.45cqw,14px)/1.2 var(--mono);text-align:center;margin-top:3%
+}
+.contents-pager button{display:grid;place-items:center;height:44px;outline-offset:-2px}
+.contents-pager button:disabled{opacity:.32;cursor:default}
+.contents-pager .icon{width:1.55em;height:1.55em}
+.chapter-list noscript{font:12px/1.4 var(--mono);color:var(--gilt);padding-top:6px}
+.contents-status{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 @container (max-width:490px){
-  .chapter-list{padding-block:11% 6%}
-  .chapter-list h2{margin-bottom:.34em}
+  .chapter-list{padding:10% 6% 4% 9%}
+  .chapter-list h2{margin-bottom:.3em}
   .chapter-list a{
-    display:grid;grid-template-columns:1.3em 1fr;align-items:center;
-    min-height:16cqw;padding:3px 0;line-height:1.1
+    display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.3em;align-items:center;
+    padding:2px 3px;line-height:1.1
   }
-  .chapter-list a:before{content:counter(list-item,decimal-leading-zero) / "";font:clamp(12px,3cqw,15px) var(--mono);color:var(--gilt)}
+  .chapter-list a:before{content:attr(data-number) / "";font:clamp(12px,3cqw,15px) var(--mono);color:var(--gilt)}
   .chapter-list small{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
-  .chapter-list .icon{display:none}
+  .chapter-list a .icon{display:none}
+  .contents-pager{margin:0 0 -4px}
+}
+@container (max-width:390px){
+  .chapter-list{--per-page:3}
+  .contents-pager .page-label{display:none}
 }
 #chapters:is(:target,.is-open) .leaf{transform:rotateY(-180deg)}
 #chapters:is(:target,.is-open) .book-cover{visibility:hidden}
@@ -172,6 +193,14 @@
 .chapter-end{margin-top:3.5em;gap:25px}
 .chapter-end span{font:13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--sub)}
 .chapter-end a{font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#reader .next-chapter{
+  display:grid;grid-template-columns:1fr auto;gap:5px .65em;align-items:center;
+  padding:9px 14px;max-width:100%;font:clamp(22px,2.5vw,32px)/1.18 var(--serif);
+  text-decoration:none;text-wrap:balance
+}
+.next-chapter small{grid-column:1/-1;font:13px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--mark)}
+.next-chapter .icon{color:var(--mark)}
+.next-chapter:is(:hover,:focus-visible){color:var(--mark)}
 .back-to-contents{display:flex;align-items:center;gap:.65em;min-height:44px;color:var(--mark)}
 @media(max-width:800px){
   .jacket{flex-direction:column;gap:28px;padding:32px 0 22px}

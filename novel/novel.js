@@ -133,6 +133,64 @@ copyButton.onclick = copyLink.onclick = copyChapter;
 const setNarration = window.speechSynthesis && window.SpeechSynthesisUtterance
   ? setupNarration(window.speechSynthesis) : null;
 
+// Anchor pagination to a chapter so the same entry stays visible after resizing or reading.
+function setupContents() {
+  const list = book.querySelector('#contents-list');
+  const pager = book.querySelector('.contents-pager');
+  const back = pager.querySelector('#contents-back');
+  const next = pager.querySelector('#contents-next');
+  const count = pager.querySelector('.contents-count');
+  const status = pager.querySelector('.contents-status');
+  const links = Array.from(contents);
+  const capacity = () => parseInt(getComputedStyle(list).getPropertyValue('--per-page'), 10) || links.length;
+  let anchor = 0;
+  let first = 0;
+  let perPage = 0;
+
+  function display(index) {
+    perPage = capacity();
+    anchor = index;
+    first = Math.floor(anchor / perPage) * perPage;
+    const end = Math.min(first + perPage, links.length);
+    links.forEach((link, i) => {
+      link.parentElement.hidden = i < first || i >= end;
+    });
+    list.scrollTop = 0;
+    const page = first / perPage + 1;
+    const pages = Math.ceil(links.length / perPage);
+    back.disabled = first === 0;
+    next.disabled = end === links.length;
+    pager.hidden = pages === 1;
+    count.textContent = page + ' / ' + pages;
+    const label = i => links[i].querySelector('small').textContent;
+    status.textContent = 'Contents page ' + page + ' of ' + pages + '. ' + label(first) + ' through ' + label(end - 1) + '.';
+  }
+  function turn(direction) {
+    const target = first + direction * perPage;
+    if (target < 0 || target >= links.length) return;
+    display(target);
+    links[first].focus({preventScroll:true});
+  }
+  back.onclick = () => turn(-1);
+  next.onclick = () => turn(1);
+  book.addEventListener('keydown', event => {
+    if (!book.matches(':target,.is-open')) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    turn(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  display(0);
+  new ResizeObserver(() => {
+    if (capacity() !== perPage) {
+      const focus = links.indexOf(document.activeElement);
+      display(focus < 0 ? anchor : focus);
+    }
+  }).observe(book);
+  return link => display(links.indexOf(link));
+}
+const showContentsPage = setupContents();
+
 // Let real links handle bookmarks and history. Reuse one set of reading tools.
 function showSelection() {
   chapter = linkedChapter();
@@ -140,7 +198,10 @@ function showSelection() {
   book.classList.toggle('is-open', Boolean(chapter));
   book.querySelector('#open-book').inert = open;
   for (const link of contents) {
-    if (chapter && link.hash === location.hash) link.setAttribute('aria-current', 'page');
+    if (chapter && link.hash === location.hash) {
+      link.setAttribute('aria-current', 'page');
+      showContentsPage(link);
+    }
     else link.removeAttribute('aria-current');
   }
   for (const link of document.querySelectorAll('#nav a[href^="./#"]')) {
