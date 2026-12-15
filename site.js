@@ -30,40 +30,11 @@ if (downloads) {
     }
   }
 }
-const upgrade = q('#upgrade');
-if (upgrade && window.crypto?.subtle) {
-  const details = q('#updates');
-  const reveal = () => { if (location.hash === '#updates') details.open = true; };
+const updates = q('#updates');
+if (updates) {
+  const reveal = () => { if (location.hash === '#updates') updates.open = true; };
   reveal();
   window.addEventListener('hashchange', reveal);
-  upgrade.hidden = false;
-  const choose = upgrade.querySelector('button');
-  const status = upgrade.querySelector('[role=status]');
-  // Keep the file input out of the form. Only the fingerprint is submitted.
-  const picker = document.createElement('input');
-  picker.type = 'file';
-  choose.onclick = () => { picker.value = ''; picker.click(); };
-  picker.onchange = async () => {
-    const file = picker.files[0];
-    if (!file) return;
-    if (file.size < 50_000_000 || file.size > 200_000_000) {
-      status.textContent = 'Choose your original full-game EXE, ZIP or TAR.GZ.';
-      return;
-    }
-    choose.disabled = true;
-    status.textContent = 'Checking on this device…';
-    try {
-      const hash = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
-      upgrade.elements.checksum.value = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
-      status.textContent = 'Requesting your new download…';
-      upgrade.submit();
-    } catch {
-      status.textContent = 'Couldn’t read that file. Try the original download again.';
-    } finally {
-      picker.value = '';
-      choose.disabled = false;
-    }
-  };
 }
 const nav = q('#nav');
 const menu = q('#menu');

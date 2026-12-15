@@ -262,10 +262,6 @@ details[open] summary:before{display:none}
 summary:hover,details[open] summary{color:var(--accent)}
 .questions p{margin:0 6% 24px 0}
 .questions a{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
-#upgrade{margin:0 0 24px}
-#upgrade button{font-size:17px;height:48px}
-#upgrade [role=status]{display:block;color:var(--accent);font:14px/1.5 var(--mono)}
-#upgrade [role=status]:not(:empty){margin-top:12px}
 footer{border-top:1px solid var(--wire)}
 .foot-inner{padding-block:38px;gap:32px;color:var(--dim);font-size:14px}
 .foot-inner .brand{color:var(--paper)}
