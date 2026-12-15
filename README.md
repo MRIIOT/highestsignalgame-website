@@ -6,7 +6,9 @@ Explore the Rain Register tabletop set for 1–4 players. Choose four agents, st
 
 On PC, play Market Atrium, Relay Exchange, Founder’s Tower and Clinic Run for free. The separate full download includes all 14 missions. Play in real time or use action points to plan each turn. The game runs offline by default. Optional City Intelligence features use your own Gemini API key.
 
-Vesper and Kiln have never been allowed to leave Bellwether. When a rescue boat arrives, their orders are to turn it away. [Open the book](https://highestsignal.link/novel/) or [browse all 17 chapters and the coda](https://highestsignal.link/novel/#chapters).
+Bellwether breaks seventy-three years of radio silence to tell a rescue boat the fire left no survivors.
+
+Kiln is holding the gate open for one of them. Vesper reaches down to help. The City takes control of her hands. [Open the book](https://highestsignal.link/novel/) or [browse all 17 chapters and the coda](https://highestsignal.link/novel/#chapters).
 
 <details>
 <summary>Direct chapter links</summary>
