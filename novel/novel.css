@@ -127,16 +127,16 @@
 .chapter-heading .eyebrow{color:var(--mark);gap:18px}
 .chapter-heading .eyebrow:before,.chapter-heading .eyebrow:after{content:"";width:46px;height:1px;background:currentColor;box-shadow:none;transform:none;margin:0}
 .chapter-heading h2{font:400 clamp(38px,5vw,72px)/1.12 var(--serif);text-transform:none;letter-spacing:-.045em;margin:.32em 0 .48em;text-wrap:balance}
-.tool-buttons{display:contents}
-.reading-tools,.display-tools,.chapter-actions,.reading-tools button{display:flex;align-items:center;justify-content:center;gap:8px}
-.reading-tools{flex-wrap:wrap;color:var(--sub);font:13px/1.2 var(--mono)}
-.reading-tools>span{margin-right:10px}
-.reading-tools button{border:1px solid var(--rule);min-width:44px;height:44px;padding:0 11px;white-space:nowrap}
-.reading-tools .icon{width:18px;height:18px}
-.reading-tools button:hover,.reading-tools [aria-pressed=true],#copy-chapter.copied{color:var(--mark);border-color:var(--mark)}
+.reading-tools,.tool-buttons,.display-tools,.chapter-actions,.reading-tools button{display:flex;align-items:center;justify-content:center}
+.reading-tools{flex-wrap:wrap;gap:6px 14px;color:var(--sub);font:13px/1.2 var(--mono)}
+.tool-buttons{gap:6px}
+/* Keep the touch area larger than the visible controls. */
+.reading-tools button{width:44px;height:44px;outline-offset:-2px}
+.reading-tools .icon{width:34px;height:34px;padding:7px;border:1px solid var(--rule);stroke-linecap:round;stroke-linejoin:round}
+.reading-tools button:is(:hover,:focus-visible,[aria-pressed=true],.copied),#read-aloud{color:var(--mark)}
+.reading-tools button:is(:hover,:focus-visible,[aria-pressed=true],.copied) .icon,#read-aloud .icon{border-color:currentColor}
+.reading-tools button:is(:hover,[aria-pressed=true]) .icon{background:color-mix(in srgb,var(--mark) 10%,transparent)}
 .reading-tools button:disabled{opacity:.4;cursor:default}
-#read-aloud{color:var(--mark);border-color:currentColor;min-width:10em}
-#read-aloud:hover{background:color-mix(in srgb,var(--mark) 10%,transparent)}
 .chapter-heading{position:relative}
 .reader-status{position:absolute;top:100%;padding-top:10px;color:var(--mark);font:13px/1.5 var(--mono)}
 #manual-copy:not([open]){display:none}
@@ -145,6 +145,7 @@
 .copy-heading h3{font:26px var(--serif);margin:0}
 #manual-copy p{margin:16px 0}
 #manual-copy textarea{display:block;width:100%;height:min(36dvh,260px);font:16px/1.5 var(--serif);padding:10px;background:var(--ink);color:inherit;border:1px solid var(--wire)}
+#manual-copy textarea[aria-label="Chapter link"]{height:5em}
 #manual-copy .select-text{color:var(--amber);border:1px solid currentColor;padding:10px 15px;margin-top:16px}
 /* The compact player stays in reach as the chapter scrolls. */
 #narration{
@@ -199,10 +200,7 @@
 }
 @media(max-width:680px){
   #reader{--size:19px}
-  .reading-tools{font-size:12px;max-width:320px}
-  .reading-tools>span{margin-right:4px}
-  .display-tools,.chapter-actions,.reading-tools button{gap:6px}
-  .chapter-actions button{padding-inline:10px}
+  .reading-tools{font-size:12px}
   #reader-voice{padding-inline:2px}
   .prose{line-height:1.61}
 }

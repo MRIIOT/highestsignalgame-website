@@ -74,51 +74,61 @@ addEventListener('scroll', updateProgress, {passive:true});
 addEventListener('resize', updateProgress);
 new ResizeObserver(updateProgress).observe(reader);
 
-// Use just the published heading and story. Extra blank lines mark scene breaks.
 const readerStatus = reader.querySelector('.reader-status');
 const copyButton = reader.querySelector('#copy-chapter');
+const copyLink = reader.querySelector('#copy-link');
 const manualCopy = reader.querySelector('#manual-copy');
 const copyField = manualCopy.querySelector('textarea');
-let copyReset;
+let copyReset, pendingCopy;
 
-function selectChapter() {
+function selectCopyField() {
   copyField.focus();
   copyField.select();
   copyField.setSelectionRange(0, copyField.value.length);
 }
-manualCopy.querySelector('.select-text').onclick = selectChapter;
+manualCopy.querySelector('.select-text').onclick = selectCopyField;
 manualCopy.querySelector('.square').onclick = () => {
   if (manualCopy.close) manualCopy.close();
   else manualCopy.removeAttribute('open');
 };
 function resetCopy() {
   clearTimeout(copyReset);
+  pendingCopy = null;
   copyButton.classList.remove('copied');
   copyButton.querySelector('use').setAttribute('href', '#i-copy');
+  copyLink.classList.remove('copied');
+  copyLink.querySelector('use').setAttribute('href', '#i-link');
   readerStatus.textContent = '';
 }
-copyButton.onclick = async () => {
-  const source = chapter;
-  const text = [document.querySelector('#book-title').textContent, chapterTitle,
-    ...story.map(el => el.textContent.trim())].join('\n\n');
+async function copyChapter(event) {
+  const button = event.currentTarget;
+  const isLink = button === copyLink;
+  // Use the public chapter URL even when the reader arrived with a query string.
+  const text = isLink
+    ? new URL('#' + chapter.id, document.querySelector('link[rel="canonical"]').href).href
+    : [document.querySelector('#book-title').textContent, chapterTitle,
+       ...story.map(el => el.textContent.trim())].join('\n\n');
   resetCopy();
+  pendingCopy = event;
   try {
     await navigator.clipboard.writeText(text);
   } catch {
-    if (source !== chapter) return;
-    // Keep plain text available even in browsers that prohibit clipboard access.
+    if (pendingCopy !== event) return;
+    manualCopy.querySelector('#copy-title').textContent = button.title;
+    copyField.setAttribute('aria-label', isLink ? 'Chapter link' : 'Full chapter text');
     copyField.value = text;
     if (manualCopy.showModal) manualCopy.showModal();
     else manualCopy.setAttribute('open', '');
-    selectChapter();
+    selectCopyField();
     return;
   }
-  if (source !== chapter) return;
-  copyButton.classList.add('copied');
-  copyButton.querySelector('use').setAttribute('href', '#i-check');
-  readerStatus.textContent = 'Chapter copied';
+  if (pendingCopy !== event) return;
+  button.classList.add('copied');
+  button.querySelector('use').setAttribute('href', '#i-check');
+  readerStatus.textContent = isLink ? 'Chapter link copied' : 'Chapter text copied';
   copyReset = setTimeout(resetCopy, 2400);
-};
+}
+copyButton.onclick = copyLink.onclick = copyChapter;
 
 const setNarration = window.speechSynthesis && window.SpeechSynthesisUtterance
   ? setupNarration(window.speechSynthesis) : null;
@@ -227,8 +237,8 @@ function setupNarration(synth) {
     toggle.setAttribute('aria-label', action);
     icon(toggle).setAttribute('href', playing ? '#i-pause' : '#i-play');
     icon(start).setAttribute('href', player.hidden ? '#i-speaker' : playing ? '#i-pause' : '#i-play');
-    start.querySelector('span').textContent = player.hidden ? 'Read aloud' : playing ? 'Pause' : 'Resume';
-    start.title = player.hidden ? 'Read aloud using your browser’s voices' : action;
+    start.title = player.hidden ? 'Read aloud' : action;
+    start.setAttribute('aria-label', start.title);
   }
 
   function cancelSpeech() {
@@ -249,7 +259,7 @@ function setupNarration(synth) {
   }
   function unavailable() {
     pause();
-    notice.textContent = 'Reading interrupted. Resume, try another voice, or use Copy chapter.';
+    notice.textContent = 'Reading interrupted. Resume, try another voice, or use Copy chapter text.';
   }
 
   // Some speech engines stop partway through long utterances. Use short phrases,

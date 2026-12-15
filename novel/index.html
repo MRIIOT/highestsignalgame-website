@@ -20,10 +20,10 @@
   <link rel="preload" href="../assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../assets/novel/cover.webp" as="image">
   <link rel="stylesheet" href="../site.css?v=13">
-  <link rel="stylesheet" href="novel.css?v=8">
+  <link rel="stylesheet" href="novel.css?v=9">
   <script src="../soundtrack.js?v=5" defer></script>
   <script src="../site.js?v=11" defer></script>
-  <script src="novel.js?v=7" defer></script>
+  <script src="novel.js?v=8" defer></script>
 </head>
 <body class="novel" id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,7 +35,11 @@
 <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-smaller" viewBox="0 0 24 24"><path d="M2 19 7.5 5 13 19M4 14h7m3-5h8"/></symbol>
+<symbol id="i-larger" viewBox="0 0 24 24"><path d="M2 19 7.5 5 13 19M4 14h7m3-5h8m-4-4v8"/></symbol>
+<symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 0 0 18Z"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1.5"/><path d="M5 16H3V3h13v2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="m10 7 3-3a5 5 0 0 1 7 7l-3 3M14 17l-3 3a5 5 0 0 1-7-7l3-3m1 6 8-8"/></symbol>
 <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 1.5 4v15q6-1 10.5 2 4.5-3 10.5-2V4Q16 3 12 6v15"/></symbol>
@@ -102,18 +106,27 @@
     </div>
   </section>
   <div id="reader">
-      <div class="tool-buttons" hidden>
+      <div class="tool-buttons" role="group" aria-label="Chapter tools" hidden>
         <div class="display-tools">
-          <button id="smaller" aria-label="Decrease text size" title="Decrease text size">A−</button>
-          <button id="larger" aria-label="Increase text size" title="Increase text size">A+</button>
-          <button id="paper" aria-pressed="false" aria-label="Paper background">Paper</button>
+          <button id="smaller" aria-label="Decrease text size" title="Decrease text size">
+            <svg class="icon" aria-hidden="true"><use href="#i-smaller"/></svg>
+          </button>
+          <button id="larger" aria-label="Increase text size" title="Increase text size">
+            <svg class="icon" aria-hidden="true"><use href="#i-larger"/></svg>
+          </button>
+          <button id="paper" aria-pressed="false" aria-label="Paper background" title="Toggle paper background">
+            <svg class="icon" aria-hidden="true"><use href="#i-contrast"/></svg>
+          </button>
         </div>
         <div class="chapter-actions">
-          <button id="copy-chapter" title="Copy the entire chapter as plain text">
-            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy chapter
+          <button id="copy-chapter" aria-label="Copy chapter text" title="Copy chapter text">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
           </button>
-          <button id="read-aloud" title="Read aloud using your browser’s voices" hidden>
-            <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg><span>Read aloud</span>
+          <button id="copy-link" aria-label="Copy chapter link" title="Copy chapter link">
+            <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg>
+          </button>
+          <button id="read-aloud" aria-label="Read aloud" title="Read aloud" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>
           </button>
         </div>
         <div class="reader-status" role="status"></div>
