@@ -44,15 +44,17 @@ let chapter, chapterTitle, story;
 const smaller = document.querySelector('#smaller');
 const larger = document.querySelector('#larger');
 const paper = document.querySelector('#paper');
-let size = parseFloat(getComputedStyle(reader).getPropertyValue('--size'));
-function setSize(next) {
-  size = Math.min(29, Math.max(17, next));
+function adjustSize(delta) {
+  // The reader may be hidden when this script first runs.
+  const current = parseFloat(getComputedStyle(reader).getPropertyValue('--size'));
+  if (!Number.isFinite(current)) return;
+  const size = Math.min(29, Math.max(17, current + delta));
   reader.style.setProperty('--size', size + 'px');
   smaller.disabled = size === 17;
   larger.disabled = size === 29;
 }
-smaller.onclick = () => setSize(size - 2);
-larger.onclick = () => setSize(size + 2);
+smaller.onclick = () => adjustSize(-2);
+larger.onclick = () => adjustSize(2);
 paper.onclick = () => {
   paper.setAttribute('aria-pressed', String(reader.classList.toggle('paper')));
 };
