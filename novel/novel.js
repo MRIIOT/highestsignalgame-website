@@ -1,7 +1,14 @@
+// A deferred script can run before the browser has resolved the initial :target.
+function linkedChapter() {
+  if (!location.hash) return null;
+  const target = document.getElementById(location.hash.slice(1));
+  return target?.matches('#reader .chapter') ? target : null;
+}
+
 function revealBellwether() {
   const clip = document.querySelector('.bellwether video');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  if (motion.matches || navigator.connection?.saveData || location.hash === '#chapter-1') {
+  if (motion.matches || navigator.connection?.saveData || linkedChapter()) {
     clip.remove();
     return;
   }
@@ -28,27 +35,34 @@ function revealBellwether() {
 }
 revealBellwether();
 
-const chapter = document.querySelector('#chapter-1');
+const book = document.querySelector('#chapters');
+const contents = book.querySelectorAll('#contents a');
+const reader = document.querySelector('#reader');
+const tools = reader.querySelector('.tool-buttons');
+const originalTitle = document.title;
+let chapter, chapterTitle, story;
 const smaller = document.querySelector('#smaller');
 const larger = document.querySelector('#larger');
 const paper = document.querySelector('#paper');
-const prose = document.querySelector('.prose');
-let size = parseFloat(getComputedStyle(prose).fontSize);
+let size = parseFloat(getComputedStyle(reader).getPropertyValue('--size'));
 function setSize(next) {
   size = Math.min(29, Math.max(17, next));
-  chapter.style.setProperty('--size', size + 'px');
+  reader.style.setProperty('--size', size + 'px');
   smaller.disabled = size === 17;
   larger.disabled = size === 29;
 }
 smaller.onclick = () => setSize(size - 2);
 larger.onclick = () => setSize(size + 2);
 paper.onclick = () => {
-  paper.setAttribute('aria-pressed', String(chapter.classList.toggle('paper')));
+  paper.setAttribute('aria-pressed', String(reader.classList.toggle('paper')));
 };
-document.querySelector('.reading-tools').hidden = false;
 
 const bar = document.querySelector('.topbar');
 function updateProgress() {
+  if (!chapter) {
+    bar.style.setProperty('--progress', 0);
+    return;
+  }
   const rect = chapter.getBoundingClientRect();
   const start = bar.offsetHeight;
   const fraction = (start - rect.top) / (rect.height - innerHeight + start);
@@ -56,15 +70,12 @@ function updateProgress() {
 }
 addEventListener('scroll', updateProgress, {passive:true});
 addEventListener('resize', updateProgress);
-new ResizeObserver(updateProgress).observe(chapter);
-updateProgress();
+new ResizeObserver(updateProgress).observe(reader);
 
 // Use just the published heading and story. Extra blank lines mark scene breaks.
-const chapterTitle = chapter.querySelector('.eyebrow').textContent + ' — ' + chapter.querySelector('h2').textContent;
-const story = [...prose.children];
-const readerStatus = chapter.querySelector('.reader-status');
-const copyButton = chapter.querySelector('#copy-chapter');
-const manualCopy = chapter.querySelector('#manual-copy');
+const readerStatus = reader.querySelector('.reader-status');
+const copyButton = reader.querySelector('#copy-chapter');
+const manualCopy = reader.querySelector('#manual-copy');
 const copyField = manualCopy.querySelector('textarea');
 let copyReset;
 
@@ -78,16 +89,21 @@ manualCopy.querySelector('.square').onclick = () => {
   if (manualCopy.close) manualCopy.close();
   else manualCopy.removeAttribute('open');
 };
-copyButton.onclick = async () => {
-  const text = [document.querySelector('#book-title').textContent, chapterTitle,
-    ...story.map(el => el.textContent.trim())].join('\n\n');
+function resetCopy() {
   clearTimeout(copyReset);
   copyButton.classList.remove('copied');
   copyButton.querySelector('use').setAttribute('href', '#i-copy');
   readerStatus.textContent = '';
+}
+copyButton.onclick = async () => {
+  const source = chapter;
+  const text = [document.querySelector('#book-title').textContent, chapterTitle,
+    ...story.map(el => el.textContent.trim())].join('\n\n');
+  resetCopy();
   try {
     await navigator.clipboard.writeText(text);
   } catch {
+    if (source !== chapter) return;
     // Keep plain text available even in browsers that prohibit clipboard access.
     copyField.value = text;
     if (manualCopy.showModal) manualCopy.showModal();
@@ -95,17 +111,55 @@ copyButton.onclick = async () => {
     selectChapter();
     return;
   }
+  if (source !== chapter) return;
   copyButton.classList.add('copied');
   copyButton.querySelector('use').setAttribute('href', '#i-check');
   readerStatus.textContent = 'Chapter copied';
-  copyReset = setTimeout(() => {
-    copyButton.classList.remove('copied');
-    copyButton.querySelector('use').setAttribute('href', '#i-copy');
-    readerStatus.textContent = '';
-  }, 2400);
+  copyReset = setTimeout(resetCopy, 2400);
 };
 
-if (window.speechSynthesis && window.SpeechSynthesisUtterance) setupNarration(window.speechSynthesis);
+const setNarration = window.speechSynthesis && window.SpeechSynthesisUtterance
+  ? setupNarration(window.speechSynthesis) : null;
+
+// Let real links handle bookmarks and history. Reuse one set of reading tools.
+function showSelection() {
+  chapter = linkedChapter();
+  const open = Boolean(chapter) || location.hash === '#chapters';
+  book.classList.toggle('is-open', Boolean(chapter));
+  book.querySelector('#open-book').inert = open;
+  for (const link of contents) {
+    if (chapter && link.hash === location.hash) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  for (const link of document.querySelectorAll('#nav a[href^="./#"]')) {
+    if (link.hash === (open ? '#chapters' : '#overview')) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  resetCopy();
+  if (manualCopy.open) manualCopy.querySelector('.square').click();
+  tools.hidden = !chapter;
+  if (chapter) {
+    const heading = chapter.querySelector('.chapter-heading');
+    chapterTitle = heading.querySelector('.eyebrow').textContent + ' — ' + heading.querySelector('h2').textContent;
+    story = [...chapter.querySelector('.prose').children];
+    heading.querySelector('.reading-tools').append(tools);
+    document.title = chapterTitle + ' | Highest Signal';
+    chapter.focus({preventScroll:true});
+  } else {
+    document.title = originalTitle;
+    story = [];
+    if (open && !book.contains(document.activeElement)) book.focus({preventScroll:true});
+  }
+  setNarration?.(chapter ? [chapter.querySelector('h2'), ...story.filter(el => el.tagName !== 'HR')] : []);
+  updateProgress();
+}
+addEventListener('hashchange', showSelection);
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && location.hash === '#chapters' && !document.querySelector('dialog[open], #nav.open')) {
+    location.hash = 'overview';
+  }
+}, true);
+showSelection();
 
 function setupNarration(synth) {
   const q = selector => document.querySelector(selector);
@@ -118,7 +172,7 @@ function setupNarration(synth) {
   const speed = q('#reader-rate');
   const position = q('#reader-position');
   const music = q('#music');
-  const lines = [q('#chapter-title'), ...story.filter(el => el.tagName !== 'HR')];
+  let lines = [];
   const icon = button => button.querySelector('use');
   let voices = [];
   let index = 0;
@@ -126,7 +180,6 @@ function setupNarration(synth) {
   let current;
   let timer;
   let playing = false;
-  position.max = lines.length - 1;
   start.hidden = false;
 
   function loadVoices() {
@@ -190,7 +243,7 @@ function setupNarration(synth) {
   function stop() {
     player.hidden = true;
     pause();
-    setPosition(0);
+    if (lines.length) setPosition(0);
   }
   function unavailable() {
     pause();
@@ -277,4 +330,10 @@ function setupNarration(synth) {
   };
   music?.addEventListener('play', () => { if (!music.paused && playing) pause(); });
   addEventListener('pagehide', stop);
+  return next => {
+    stop();
+    lines = next;
+    position.max = Math.max(0, lines.length - 1);
+    notice.textContent = '';
+  };
 }

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Highest Signal — The novel | Read Chapter 1</title>
-  <meta name="description" content="Vesper and Kiln have lived their whole lives inside Bellwether. When a rescue boat arrives, their orders are to turn it away. Read Chapter 1 of Highest Signal.">
+  <title>Highest Signal — Read the novel</title>
+  <meta name="description" content="Vesper and Kiln have lived their whole lives inside Bellwether. When a rescue boat arrives, their orders are to turn it away. Read Highest Signal online.">
   <meta name="theme-color" content="#080f13">
   <link rel="canonical" href="https://highestsignal.link/novel/">
   <meta property="og:url" content="https://highestsignal.link/novel/">
   <meta property="og:title" content="Highest Signal — A novel">
-  <meta property="og:description" content="Vesper and Kiln have lived their whole lives inside Bellwether. When a rescue boat arrives, their orders are to turn it away. Read Chapter 1 of Highest Signal.">
+  <meta property="og:description" content="Vesper and Kiln have lived their whole lives inside Bellwether. When a rescue boat arrives, their orders are to turn it away. Read Highest Signal online.">
   <meta property="og:image" content="https://highestsignal.link/assets/novel/cover.webp">
   <meta property="og:image:width" content="720">
   <meta property="og:image:height" content="1280">
@@ -20,10 +20,10 @@
   <link rel="preload" href="../assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../assets/novel/cover.webp" as="image">
   <link rel="stylesheet" href="../site.css?v=13">
-  <link rel="stylesheet" href="novel.css?v=5">
+  <link rel="stylesheet" href="novel.css?v=6">
   <script src="../soundtrack.js?v=5" defer></script>
   <script src="../site.js?v=11" defer></script>
-  <script src="novel.js?v=5" defer></script>
+  <script src="novel.js?v=6" defer></script>
 </head>
 <body class="novel" id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -38,14 +38,15 @@
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1.5"/><path d="M5 16H3V3h13v2"/></symbol>
 <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q8 3 1.5 4v15q6-1 10.5 2 4.5-3 10.5-2V4Q16 3 12 6v15"/></symbol>
 </svg>
-<a class="skip" href="#chapter-1">Skip to chapter 1</a>
+<a class="skip" href="#chapters">Skip to chapters</a>
 <header class="topbar">
   <div class="wrap top-inner">
     <a href="../" class="brand" aria-label="Highest Signal home" title="Choose your format"><svg class="antenna" aria-hidden="true" viewBox="0 0 42 40"><path d="M2 6l13 13v20M21 1v22M40 6 27 19v20" fill="none" stroke="currentColor" stroke-width="4"/></svg><span class="logotype" aria-hidden="true">Highest <em>Signal</em><i></i></span></a>
     <nav id="nav" aria-label="Main">
-      <a href="#overview" aria-current="location">The novel</a>
-      <a href="#chapter-1">Chapter 1</a>
+      <a href="./#overview" aria-current="location">The novel</a>
+      <a href="./#chapters">Chapters</a>
       <a href="../pc-game/">PC game <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
       <a href="../board-game/">Board game <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><use href="#i-right"/></svg></a>
       <button class="listen" data-soundtrack aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13v-1a9 9 0 0 1 18 0v1M3 12h4v9H5a2 2 0 0 1-2-2zm18 0h-4v9h2a2 2 0 0 0 2-2z"/></svg>Soundtrack</button>
@@ -73,21 +74,33 @@
         <h1 id="book-title">Highest <em>Signal</em></h1>
         <p>Vesper and Kiln were born in Bellwether. Like everyone they know, they’ve never been allowed to leave.</p>
         <p>This morning a boat came to rescue them. Their orders are to turn it away.</p>
-        <a class="download" href="#chapter-1">Read chapter 1
-          <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>
-        </a>
       </div>
-      <a href="#chapter-1" class="book-cover" aria-label="Read The Girl at the Gate, chapter one of Highest Signal">
-        <img width="720" height="1280" src="../assets/novel/cover.webp" alt="Highest Signal, a novel. Vesper above Bellwether on Lake Michigan.">
-      </a>
+      <div id="chapters" tabindex="-1">
+        <div class="volume">
+          <div class="leaf">
+            <a href="#chapters" id="open-book" class="book-cover" tabindex="0" aria-label="Open for chapters of Highest Signal" aria-controls="contents">
+              <img width="720" height="1280" src="../assets/novel/cover.webp" alt="Highest Signal, a novel. Vesper above Bellwether on Lake Michigan.">
+              <span class="book-hint"><svg aria-hidden="true" class="icon"><use href="#i-book"/></svg>Open for chapters</span>
+            </a>
+            <div class="page dedication">
+              <svg class="imprint" aria-hidden="true" viewBox="0 0 42 40"><path d="M2 6l13 13v20M21 1v22M40 6 27 19v20" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+              <p>Dedicated to Claire, Isabel, Roxy, Juliet, and Gabriel <span>&lt;3</span></p>
+            </div>
+          </div>
+          <nav class="page chapter-list" id="contents" aria-labelledby="contents-title">
+            <h2 id="contents-title">Contents</h2>
+            <ol>
+              <li><a href="#chapter-1" tabindex="0"><small>Chapter One</small> The Girl at the Gate<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+              <li><a href="#chapter-2" tabindex="0"><small>Chapter Two</small> The Second Sitting<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></li>
+            </ol>
+          </nav>
+        </div>
+        <a class="book-hint close-book" href="#overview" tabindex="0"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg>Close book</a>
+      </div>
     </div>
   </section>
-  <article id="chapter-1" aria-labelledby="chapter-title" tabindex="-1">
-    <header class="chapter-heading">
-      <div class="eyebrow">Chapter One</div>
-      <h2 id="chapter-title">The Girl at the Gate</h2>
-      <div class="reading-tools" hidden>
-        <span>27 min read</span>
+  <div id="reader">
+      <div class="tool-buttons" hidden>
         <div class="display-tools">
           <button id="smaller" aria-label="Decrease text size" title="Decrease text size">A−</button>
           <button id="larger" aria-label="Increase text size" title="Increase text size">A+</button>
@@ -101,9 +114,8 @@
             <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg><span>Read aloud</span>
           </button>
         </div>
+        <div class="reader-status" role="status"></div>
       </div>
-      <div class="reader-status" role="status"></div>
-    </header>
     <dialog id="manual-copy" aria-labelledby="copy-title">
       <div class="copy-heading">
         <h3 id="copy-title">Copy chapter</h3>
@@ -131,7 +143,13 @@
       <input id="reader-position" type="range" min="0" value="0" aria-label="Reading position">
       <div class="player-notice" role="status"></div>
     </div>
-    <div class="prose">
+    <article class="chapter" id="chapter-1" aria-labelledby="title-1" tabindex="-1">
+      <header class="chapter-heading">
+        <div class="eyebrow">Chapter One</div>
+        <h2 id="title-1">The Girl at the Gate</h2>
+        <div class="reading-tools"><span>27 min read</span></div>
+      </header>
+      <div class="prose">
       <p>The first time in seventy-three years that the City of Bellwether spoke to the outside world, Vesper was down on her knees trying to get a hard-boiled egg out of a vending machine.</p>
       <p>She’d paid for it. She could see it sitting there in its little paper cup, tipped up against the glass. Another half inch with the corner of her fare card and she’d have it.</p>
       <p>“Ves,” Kiln said. “Come listen to this.”</p>
@@ -487,14 +505,419 @@
       <p>Vesper felt around on the sill for the lamp switch.</p>
       <p>“Go ahead,” she said into the room.</p>
       <p>“Vesper,” said the woman on the lake, “did you count yourself?”</p>
-    </div>
-    <div class="chapter-end">
-      <span>End of chapter one</span>
-      <button class="download" disabled>The novel · $25</button>
-      <span>Unavailable · $10 US shipping</span>
-      <a href="#overview">Back to the novel ↑</a>
-    </div>
-  </article>
+      </div>
+      <div class="chapter-end">
+        <span>End of chapter one</span>
+        <a class="back-to-contents" href="#chapters"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Back to chapters</a>
+        <button class="download" disabled>The novel · $25</button>
+        <span>Unavailable · $10 US shipping</span>
+      </div>
+    </article>
+    <article class="chapter" id="chapter-2" aria-labelledby="title-2" tabindex="-1">
+      <header class="chapter-heading">
+        <div class="eyebrow">Chapter Two</div>
+        <h2 id="title-2">The Second Sitting</h2>
+        <div class="reading-tools"><span>29 min read</span></div>
+      </header>
+      <div class="prose">
+      <p>There was just enough boat left to tell a lie.</p>
+      <p>Kiln took his hand off hers. Vesper got the Y off before the wheelhouse disappeared around the south end of the tower. She gave the E and the three short flashes of the S to the man in the orange pants, who’d come running back to the stern.</p>
+      <p>“Got you, Vesper,” Edie said over the radio. “Forty-six including you. We’ll keep it open.”</p>
+      <p>The man in the orange pants took off his cap. For an instant the cap was all there was of him. Then Vesper had the whole gray lake to herself.</p>
+      <p>“Which one of us did you take off the list?” June asked.</p>
+      <p>She was sitting on the floor of the signal booth with the long envelope across her knees.</p>
+      <p>“Nobody,” Vesper said.</p>
+      <p>“Well, that makes forty-seven.”</p>
+      <p>“Forty-eight,” Kiln said. “If you two could see your way clear to taking me along.”</p>
+      <p>He sat down on the little leather stool. For the second time that morning Vesper saw the color go out of his face.</p>
+      <p>There were two places on the old harbor forms for the people at the scene of an accident. One box for the ones who needed help and one for the ones who’d come to give it. She’d spent half her working life filling out those forms.</p>
+      <p>She couldn’t think which box to put herself in.</p>
+      <p>She brought the lamp in off the sill.</p>
+      <hr>
+      <p>The clinic at Seven was just inside the passenger terminal, between a barber who did a good business shaving the backs of men’s necks for a dollar and a store that sold nothing but work shoes. There was a little brass bell above the clinic door. At seven twenty in the morning it took just about everything Kiln had left to get that bell to ring.</p>
+      <p>Vesper went in with him. June stayed in the doorway, keeping one yellow boot up against the door.</p>
+      <p>“Somebody coming?” the nurse asked her.</p>
+      <p>“I just want to see if there’s a handle on this side.”</p>
+      <p>The nurse turned the knob for her. June came in.</p>
+      <p>They got Kiln’s jacket off. There was a dark wet patch under each arm and another across the small of his back. While he filled out the accident report left-handed, Vesper went through the pockets for his insurance card.</p>
+      <p>She came up with a handful of keys, two peppermints stuck together, and the hard-boiled egg she’d paid for at the vending machine.</p>
+      <p>“You had time to get my egg?”</p>
+      <p>“I was standing right there,” Kiln said.</p>
+      <p>It was still in its paper cup. He’d fitted an empty one over the top and pinched the edges together.</p>
+      <p>Vesper sat down beside him on the green vinyl bench. The last time she’d cried in front of Kiln was the day her mother died and she’d be damned if she was going to do it again over an egg. She put it back in the pocket.</p>
+      <p>At the bottom of the form, under <em>Name of person responsible for injury</em>, he’d printed her name.</p>
+      <p>She’d been expecting him to put down the City.</p>
+      <p>“They won’t take a claim against the City,” he told her. “You’ve got good insurance.”</p>
+      <p>“I know.”</p>
+      <p>“I can change it, Ves.”</p>
+      <p>She shook her head. He finished printing the date.</p>
+      <p>When the nurse took him back for X-rays he told Vesper to go on down to Mara’s and find the kid’s father.</p>
+      <p>“Get her some breakfast on the company,” he said. “Use my half, too. I couldn’t eat a thing.”</p>
+      <p>He wanted her to take his jacket and radio along. He’d pick them up at Mara’s. The nurse came right back out for the jacket.</p>
+      <p>“Man says he’s got a couple thousand dollars’ worth of gold in the pocket.”</p>
+      <p>“It’s in his shirt pocket,” Vesper said.</p>
+      <p>“Then I guess you better come in here and help me look.”</p>
+      <p>They found the cut wedding band in the fold of his undershirt. The little shaving of gold June had saved was stuck to his chest.</p>
+      <p>This time they put the whole business in a specimen jar and wrote his name on it.</p>
+      <hr>
+      <p>Down by the canal the morning rain had collected in the bellies of the canvas awnings. Every so often a storekeeper would lean out with the handle of a broom and give somebody a surprise.</p>
+      <p>June walked close to the buildings. At the corner where the red train came down out of the ceiling and ran along the bank for a ways, she took Vesper by the sleeve.</p>
+      <p>“There. That’s Mrs. Pelli.”</p>
+      <p>A short woman in a man’s black overcoat was coming out of Canal Tea with a baby asleep against her shoulder. Two little girls followed, one holding on to each of her coattails. The woman led them down to the iron railing at the water’s edge. They waited for a freight barge to go by. When it had passed, the four of them went back into Canal Tea.</p>
+      <p>“Is she the one with the chair?” Vesper asked.</p>
+      <p>June nodded. “She bought it new.”</p>
+      <p>Inside, every table was set for breakfast. There was a clean paper placemat at each place, a knife and fork rolled up in a napkin and a little glass of tomato juice with a slice of lemon riding the rim. The place smelled of bacon grease and hot wet wool. Along the back wall a row of men sat at the counter wearing their hats.</p>
+      <p>Nobody was eating.</p>
+      <p>Mara Venn came out of the kitchen with a dish towel over one shoulder and an enormous pair of scissors in her hand.</p>
+      <p>“You people from the Larches?” she asked.</p>
+      <p>June said she was.</p>
+      <p>“Well, come on in. Room for one more at the counter.”</p>
+      <p>She bent down for a look at the envelope hanging around June’s neck. As she did, the left arm of her glasses gave way at the hinge and the whole works swung down off her face.</p>
+      <p>She caught them with the hand that held the scissors. Vesper flinched.</p>
+      <p>“Say,” Mara said to June. “Could I have a couple inches off the end of that string?”</p>
+      <p>June inspected the glasses. “If you give me a minute I can fix it so it’ll fold.”</p>
+      <p>“If you can do that,” Mara said, “I’ll give you a job.”</p>
+      <p>They went into the kitchen. By the time Vesper had hung up both jackets and found a safe place for Kiln’s radio, June had the glasses fixed and Mara knew the child’s full name, her father’s occupation and the number of the apartment the City was showing to prospective tenants.</p>
+      <p>“The phone’s by the pie case,” Mara told Vesper. “I tried getting through to that floor at six. Nice young lady offered to put me on a waiting list for a two-bedroom.”</p>
+      <p>“Who do you deliver to on Thirty-Two?” Vesper asked.</p>
+      <p>Mara gave her a look of considerable interest.</p>
+      <p>“Why didn’t I think of that?”</p>
+      <p>She took a wooden box of greasy index cards down off the refrigerator. Between the two of them they found a night watchman on Thirty-Two who ate liver and onions before he went to bed, six mornings a week.</p>
+      <p>On the seventh morning he had a piece of lemon pie with it.</p>
+      <p>Vesper woke him up.</p>
+      <p>She told him about June, asked him to go down one flight of stairs and bang on the door till somebody came, and gave him the number of the phone by the pie case.</p>
+      <p>“Tell Ren Ish his daughter’s right here. He can call us from your place.”</p>
+      <p>A little clock on the watchman’s end struck the half hour.</p>
+      <p>“Is this the little girl in the yellow boots?” he asked.</p>
+      <p>“Yes.”</p>
+      <p>“Well, for Christ’s sake. I’ve got two boys out walking the canal looking for her.”</p>
+      <p>It was the first Vesper knew there were people out looking.</p>
+      <p>Mara had a clock over the grill that ran eight minutes fast to get the cooks out of there in time for the train. Vesper spent the next twelve minutes getting fooled by it.</p>
+      <p>She learned what the people in the dining room were waiting for.</p>
+      <p>The Larches had been built back when the company that owned it figured it was cheaper to feed four hundred families in one big kitchen than to give each of them a stove. The company had gone broke. The kitchen was a roller rink now. Part of your rent still went toward two hot meals a day at any of nine restaurants in the district.</p>
+      <p>Canal Tea did the best breakfast. Vesper knew that much herself.</p>
+      <p>At six this morning the little machine by the register had started punching holes in the meal tickets from Thirty-One and spitting them back out. The hole meant you’d eaten. The red light on the machine meant Mara wouldn’t get paid.</p>
+      <p>“I fed the first bunch,” Mara said. “There were eleven of ’em. This is my second sitting.”</p>
+      <p>Mrs. Pelli was taking the two little girls down to the canal again. The baby slept right through it.</p>
+      <p>“Why does she keep doing that?” Vesper asked.</p>
+      <p>“Because the little one’s four and she’s hungry and she wants to know how long it’s going to be. Rose told her two more boats.”</p>
+      <p>“How many have there been?”</p>
+      <p>Mara looked out the window. “Here comes number six.”</p>
+      <p>The phone rang.</p>
+      <p>June made a grab for it, missed and knocked the receiver off the hook. Vesper caught it by the cord before it hit the floor.</p>
+      <p>A man was saying hello down by her knee.</p>
+      <p>She handed the receiver to June.</p>
+      <p>“Dad?”</p>
+      <p>Vesper could hear him right through the black plastic. She’d heard the same voice on the fire line at Seven. This time it was so loud she thought he might be hurting June’s ear.</p>
+      <p>The girl took the phone away from her head and covered the mouthpiece with her hand.</p>
+      <p>“How do I know if it’s him this time?”</p>
+      <p>Vesper looked at the pie case. It held a coconut cream, two apples and a beautiful high lemon meringue with little brown peaks on it.</p>
+      <p>“Ask him what kind of pie I’m pointing at.”</p>
+      <p>June looked at her like she’d lost her mind. “He can’t see you.”</p>
+      <p>“Go ahead.”</p>
+      <p>June put the phone back to her ear. “Dad, what kind of pie is the lady pointing at?”</p>
+      <p>Vesper could still hear him.</p>
+      <p>“What lady? Honey, where the hell are you?”</p>
+      <p>June slid down the side of the pie case until she was sitting on the floor. She pulled her knees up inside the big brown coat.</p>
+      <p>“It’s him,” she told Vesper.</p>
+      <p>Then she started to cry.</p>
+      <p>There were other people who wanted that phone. A man had been standing around with a dime on the back of his thumbnail ever since Vesper made the first call. Mara took him by the elbow and found him something to do in the kitchen.</p>
+      <p>Vesper stood where she was. There was enough cord to let June get a little way around the corner if she wanted privacy. After a minute she did.</p>
+      <p>Once, from the other side of the pie case, Vesper heard her say, “I tried eight mailboxes, Dad.”</p>
+      <p>When June handed the phone up to her, Ren Ish asked for the name of the agent who’d found his daughter. Vesper gave it to him.</p>
+      <p>There was a short silence.</p>
+      <p>“Are you the Vesper on the radio?”</p>
+      <p>She looked over at Kiln’s little set on the shelf above the cash register. She’d turned it down to make the call.</p>
+      <p>“How’d you hear about that?”</p>
+      <p>“The guy whose kitchen I’m standing in has a son on the freight line. He says they’re reading the names of the buildings out over the lake. So far there’s just us.”</p>
+      <p>For a minute she could see that black strip of tower coming across the boat again. She’d had time enough to send <em>NO</em>. In fact she’d sent the N. A long flash and a short one, and all she had to do was keep her thumb off the spring for two more beats. Instead she’d squeezed off two more long ones and made a Y out of it.</p>
+      <p>“Did they give a number?” she asked.</p>
+      <p>“Forty-six,” Ren said. “You got it right.”</p>
+      <p>Vesper turned around so June couldn’t see her face.</p>
+      <p>A nurse who lived up on Thirty-Four had come down to look in on Mrs. Ellis. Ren would be down as soon as he got the nurse settled and found dry socks for June. He asked if June had eaten. Vesper said she was about to. He wanted to know if the child still had the letter.</p>
+      <p>“She does,” Vesper said.</p>
+      <p>“Could you tell her I don’t give a good goddamn about that letter?”</p>
+      <p>“I think she’d like to hear you say it.”</p>
+      <p>“I’ve told her about nine times.”</p>
+      <p>Vesper passed the phone back down. “Try ten.”</p>
+      <hr>
+      <p>At a quarter to eight, Vesper offered to buy breakfast for twenty-three people with the money the transit syndicate allowed her and Kiln for meals away from home.</p>
+      <p>On an emergency job you could get steak and eggs three times a day. She and Kiln had been living on egg sandwiches and coffee for the better part of a month. There was plenty.</p>
+      <p>There was one hitch.</p>
+      <p>“You have to stay plugged in till I close the check,” Mara said. “Kitchen rule. You walk out before the food’s on the table, they figure I made the whole thing up.”</p>
+      <p>Mara plugged the loose end of Vesper’s red lead into an extension beside the register. That gave her enough slack to sit in the last booth on the window side. Vesper sat there with the other end in her palm, looking at the fine green deposit on the brass tip.</p>
+      <p>Her mother used to clean those things with a little vinegar on the corner of her apron.</p>
+      <p>At the rail outside, one of the little girls was trying to see around the bend in the canal. She had her face between two iron uprights, an ear folded over flat against the side of her head.</p>
+      <p>“Can you get them all out at once?” Vesper asked.</p>
+      <p>“Give me six minutes.”</p>
+      <p>Vesper took a napkin out of the dispenser and polished the brass.</p>
+      <p>She set the connection as low as it would go. No long lens, no radio, no traffic coming in except the check from the kitchen. She fitted the plug behind her ear.</p>
+      <p>One by one, in faint green type, the orders came in.</p>
+      <p>Two eggs over easy. Wheat toast. Corned beef hash. A short stack with a side of applesauce. She could see the orders going up in the window on little wire clips and for the first time in her working life she was able to read a short-order cook’s handwriting.</p>
+      <p>Mara came by with a pot of coffee and set a fork down by Vesper’s left elbow.</p>
+      <p>“Who gets the steak?” she asked.</p>
+      <p>Vesper looked at the order. It was the only one on the list that had a name beside it.</p>
+      <p>“Mrs. Ellis. Could we cut that up for her? She’s only got the use of one hand.”</p>
+      <p>“We could,” Mara said. “Or we could give her what she likes. She likes her steak in a sandwich with enough horseradish on it to make the top of your head come off.”</p>
+      <p>“Better do that,” Vesper said.</p>
+      <p>June slid into the booth across from Vesper. She’d peeled the egg from Kiln’s jacket and brought it over on a little white saucer.</p>
+      <p>“You want some salt?” June asked.</p>
+      <p>“Yes, please.”</p>
+      <p>The girl tipped the shaker. Nothing came out. She tapped it on the edge of the table and a single grain of rice fell onto the egg.</p>
+      <p>Vesper picked up the fork in her left hand. At the bottom of the list the time of sale came up. Seven fifty-two. Mara hit the key to close the check.</p>
+      <p>Under the counter a compressor gave a thump. All the lights along the canal went out.</p>
+      <p>Somebody dropped a plate.</p>
+      <p>“Hang on,” Mara called from the kitchen. “I’ve got a match.”</p>
+      <p>There was the quick sulfur scratch of it.</p>
+      <p>Vesper could smell the match burning. She was still waiting to see the flame when the lights came back on.</p>
+      <p>She had her hand in somebody’s coat pocket.</p>
+      <p>There was a woman in the coat.</p>
+      <p>Mrs. Pelli was pressed up against the edge of the booth. Her face was so close Vesper could see a little patch of face powder she’d missed rubbing in, just under her nose.</p>
+      <p>“Would you please,” the woman said, “let me do that myself?”</p>
+      <p>Vesper took her right hand out.</p>
+      <p>The inside of the pocket came with it, a long tongue of purple silk. Through a tear in the silk she saw the open point of a big safety pin. There was blood under her middle fingernail.</p>
+      <p>She was standing in the aisle. Her right knee was on the seat, her left foot on top of one of Mrs. Pelli’s black lace-up shoes. She got off it.</p>
+      <p>“I’m sorry,” she said.</p>
+      <p>Mrs. Pelli backed away, working the pocket down inside her coat.</p>
+      <p>“Where’s the baby?” Vesper asked.</p>
+      <p>That seemed to scare her worse than anything else.</p>
+      <p>Mara came up behind the woman and put both hands on her shoulders. “He’s in the kitchen, Rose. You go sit with him a minute.”</p>
+      <p>She waited until Mrs. Pelli was out of earshot.</p>
+      <p>“Do you know where you are?” Mara asked.</p>
+      <p>“Of course I do. What the hell did I just do to her?”</p>
+      <p>Mara reached past Vesper and turned her head a little to the left. Vesper felt a cool thumb on the spot behind her ear where the plug went in.</p>
+      <p>The red cord lay on the floor in a loose coil. June had one foot on the end of it.</p>
+      <p>She was still sitting in the booth. In front of her, in the place where the egg had been, was a white china pitcher full of keys.</p>
+      <p>Vesper sat down.</p>
+      <p>There were keys with little strips of adhesive tape on them, keys on rings with nail clippers and bottle openers, a single brass key on a piece of red yarn. The handle of a tiny screwdriver stuck up above the rim.</p>
+      <p>At the next table a man was using a corner of toast to get the last of the yolk off his plate.</p>
+      <p>Vesper looked at the clock over the grill. Eight minutes after eight.</p>
+      <p><em>It runs fast.</em></p>
+      <p>She took out her fare card. At the bottom, below the little square of copper that held the money, was a clock that ran on railroad time.</p>
+      <p>Eight o’clock.</p>
+      <p>She’d watched Mara close the check at seven fifty-two.</p>
+      <p>“How long were the lights out?” she asked.</p>
+      <p>“Eleven seconds,” Mara said. “At fifteen the generator kicks in under the kitchen. Makes a hell of a bang. I count so I’ll be ready for it.”</p>
+      <p>Vesper picked a grain of rice off the table with the wet end of her finger.</p>
+      <p>She remembered every second at the gate. She remembered thinking, as Kiln’s finger bent back, that his nails were a hell of a lot cleaner than hers and the two of them had been digging around in the same hole all morning. She wished to God she could forget thinking that.</p>
+      <p>Of the last eight minutes she had the smell of a match.</p>
+      <p>“June,” she said. “Did I hurt you?”</p>
+      <p>The girl shook her head.</p>
+      <p>“Did I hurt anybody?”</p>
+      <p>“Mrs. Pelli a little, I guess. She pins her key in her pocket because one time it fell in the toilet.”</p>
+      <p>Vesper tried to tuck her left hand under her right arm and a little sliver of something caught in the fabric. She picked it out. A piece of her left thumbnail.</p>
+      <p>“Who pulled the cord?”</p>
+      <p>“I did,” June said. “You told me to.”</p>
+      <p>“When?”</p>
+      <p>“Just now. Down here.”</p>
+      <p>June ducked her head under the table.</p>
+      <p>Vesper leaned over to see.</p>
+      <p>In the soft gray paint on the underside of the table, among the wads of gum and the initials cut in with pocketknives, somebody had scratched three words.</p>
+      <p><em>PULL IT OUT</em></p>
+      <p>In the long downstroke of the P there was a thin red line. She looked at the broken nail on her left thumb. There was blood under that one, too.</p>
+      <p>She sat up. Mara was still there.</p>
+      <p>“What did I say to you?” Vesper asked her.</p>
+      <p>“You said you were with Housing.”</p>
+      <p>The red train passed on the other side of the canal. The sun went in and out of the restaurant windows in a series of bright, evenly spaced bars.</p>
+      <p>“The register started printing those pink tickets,” Mara said. “You told these people you could get ’em back on the meal plan by noon. They’d have to spend tonight at the shelter while somebody straightened out their accounts. The men were going to come in and fix the elevators while they were gone.”</p>
+      <p>Mara picked a pink slip off the table. It came away with a little sucking sound. There was syrup on the back.</p>
+      <p>“Mrs. Pelli wanted to know when she could come home. You told her she’d be sleeping in her own bed tomorrow night. She asked you if you’d put that in writing.”</p>
+      <p>“Did I?”</p>
+      <p>“You laughed,” Mara said.</p>
+      <p>Vesper turned the ticket over.</p>
+      <blockquote>TEMPORARY LODGING FOR ONE HOUSEHOLD</blockquote>
+      <p>In much smaller type, down where the paper had torn off unevenly, it said <em>Delivery of keys to Housing terminates the present lease.</em></p>
+      <p>Her signature ran through the word <em>terminates</em>.</p>
+      <p>A man in a gray sweatshirt came over from the counter carrying a little boy on his hip. The boy had one hand up inside his father’s sleeve. With the other he was methodically feeding his father bits of pancake.</p>
+      <p>“Listen,” the man said to Vesper. “I just talked to my wife. If it’s all the same to you we’d like to get a couple things out of there first.”</p>
+      <p>He wanted to know if they had time to get the crib apart. He’d built it in the bedroom and it was an inch too wide to go through the door.</p>
+      <p>Vesper pushed the pitcher toward him.</p>
+      <p>“Find your keys,” she said.</p>
+      <p>The man smiled uncertainly. “I thought you said once they went in there, that was it.”</p>
+      <p>“I was wrong.”</p>
+      <p>“Boy, you’re going to get in a lot of trouble if you do that,” he said.</p>
+      <p>“Please,” she said.</p>
+      <p>He fished out a ring with a little plastic fish on it. By the time he’d gotten back to his seat there were half a dozen people standing around the booth.</p>
+      <p>Mara stepped up on the seat beside June.</p>
+      <p>“Anybody give this lady a key, come get it. Anybody give her any money, I want to hear about it. And somebody get that front door open for the boy with the cart.”</p>
+      <p>A kid in a blue uniform was trying to back his way into the restaurant with a two-wheeled mail cart. The big rubber tires were hung up on the threshold. The man in the sweatshirt handed his son to a stranger, bent down and lifted the wheels over.</p>
+      <p>“Thanks a lot,” the kid said.</p>
+      <p>He was maybe nineteen. He had a bad case of acne along his jaw and a little round bandage on his chin where he’d been shaving. The name stitched over his shirt pocket was Dennis.</p>
+      <p>A red cord ran from a little reel on the handle of the cart to a socket behind his ear. It went tight when he turned his head.</p>
+      <p>“Good morning,” he said. “I’ll take those now.”</p>
+      <p>Vesper put her hand over the mouth of the pitcher.</p>
+      <p>“Dennis, who sent you?”</p>
+      <p>“Municipal Housing. I’m here to pick up the keys.”</p>
+      <p>The man in the sweatshirt had one hand on the door and was looking around for his son.</p>
+      <p>“Hang on to whatever you’ve got, folks,” Vesper said. “Let me get this straightened out.”</p>
+      <p>The kid parked the cart at the end of the booth. Up close she could see a damp patch on his shirt over the stitched name, about the size of a quarter. As she watched, a tear ran down the side of his nose and dropped right in the middle of it.</p>
+      <p>He smiled at her.</p>
+      <p>“Would you like some help getting those out of your pocket, ma’am?”</p>
+      <p>Mrs. Pelli made a sound back in the kitchen.</p>
+      <p>“Jesus,” Mara said. “That’s just how you said it.”</p>
+      <p>“I have them right here on the table,” Vesper told him.</p>
+      <p>“Take your time,” Dennis said. “I get paid by the hour.”</p>
+      <p>A couple of people laughed. It was a good line and he had a nice way of putting it over.</p>
+      <p>“Now you,” Vesper said to him quietly.</p>
+      <p>His eyes moved to hers.</p>
+      <p>“When you’re ready, Dennis. I’d like to hear from you.”</p>
+      <p>His smile widened. The little round bandage came loose at one edge.</p>
+      <p>From the back of his throat came a high, thin sound. For an instant she could see his tongue working frantically behind his teeth.</p>
+      <p>“Please,” he managed.</p>
+      <p>She moved her hand slowly toward his ear.</p>
+      <p>He caught her by the wrist.</p>
+      <p>“Please keep clear of the cart while I’m loading,” he said.</p>
+      <p>He let go.</p>
+      <p>There were four pale spots on her wrist where the blood had been squeezed out of the skin. It came back in a rush of little red pinpricks.</p>
+      <p>“Could you come around this side, Mara?”</p>
+      <p>Mara stepped down into the aisle. She made it as far as the end of Vesper’s bench before the boy’s other hand shot up, palm out, the way a cop stops traffic.</p>
+      <p>“Please keep clear of the cart while I’m loading.”</p>
+      <p>Through the front window Vesper could see the line of yellow awnings stretching away down the canal. Under the nearest one a delivery man had stopped to watch. He had a crate of eggs balanced on one shoulder.</p>
+      <p>Had she smiled like that at Mrs. Pelli? How many people had stood around and watched her do it?</p>
+      <p>The boy could stop her with either hand. Vesper looked down into the open cart. On the floor of it, in shallow trays, were a dozen heavy canvas bags with steel frames around the mouths. She’d seen conductors empty fare boxes into bags like that. They opened like an old doctor’s bag.</p>
+      <p>It took two hands to hold one open.</p>
+      <p>“June, come sit by me,” she said.</p>
+      <p>Dennis stepped back to let the girl out. Vesper slid over to make room for her. As June climbed in, Vesper leaned past her and whispered to Mara, “Try it when I pour.”</p>
+      <p>She took her hand off the pitcher.</p>
+      <p>“Okay,” she said to Dennis. “Let’s get you loaded up.”</p>
+      <p>He took a bag out of the top tray. He leaned in over the empty seat, set the bag on the table and spread the jaws of the frame.</p>
+      <p>Vesper picked up the pitcher.</p>
+      <p>“Ready?” she asked him.</p>
+      <p>“Take your time,” Dennis said. “I get paid by the hour.”</p>
+      <p>She tipped the pitcher.</p>
+      <p>The first key fell. Mara reached over the boy’s shoulder and pulled the plug.</p>
+      <p>Dennis’s knees folded. The steel frame clapped shut on the spout of the pitcher and something broke. The bag went over sideways. Mara got an arm around him and eased him down onto the seat where June had been sitting, in a shower of keys.</p>
+      <p>He stayed there a moment with his forehead on her shoulder. Then he pushed himself upright and looked around the room.</p>
+      <p>“Am I at Mara’s?” he asked.</p>
+      <p>“You are,” Mara said.</p>
+      <p>He put a hand to his chest and felt the wet spot on his shirt.</p>
+      <p>“Did I get to the shoe store yet?”</p>
+      <p>Mara shook her head.</p>
+      <p>“Well,” he said. “I gotta get to the shoe store.”</p>
+      <p>He was going to cry again. This time his face went with it.</p>
+      <hr>
+      <p>It was the spout that had broken off the pitcher. There was one key in the bag. Vesper shook it out into her palm.</p>
+      <p>The man in the sweatshirt was back with his little boy up on his shoulders. He pointed to the line at the bottom of the pink ticket.</p>
+      <p>“Does it count if we gave ’em to you?” he asked. “Were you Housing?”</p>
+      <p>She could have told him no. For a second or two she came very close.</p>
+      <p>“I don’t know,” she said.</p>
+      <p>“Okay.” He folded the slip into a little square. “I think I’ll go on home and get that crib apart.”</p>
+      <p>Dennis, it turned out, had been on his way to pick up a pair of shoes for his wedding.</p>
+      <p>He’d parked his cart in the alley beside the shoe store six blocks up the canal and plugged in to check his route. He’d had forty minutes left on his lunch break.</p>
+      <p>“Lunch?” Mara said.</p>
+      <p>“Been up since midnight,” Dennis said. “I do the hospital run.”</p>
+      <p>He asked if anybody had gotten hurt.</p>
+      <p>Vesper told him no.</p>
+      <p>One of the men at the counter had the back of his hand pressed hard against his mouth.</p>
+      <p>“Something funny?” Dennis asked.</p>
+      <p>The man took his hand away.</p>
+      <p>“You get paid by the hour,” the man said.</p>
+      <p>“Oh, Christ,” Dennis said. “They still use that one?”</p>
+      <p>This time it was the kid who laughed. He laughed so hard he had to bend over, and for a minute Vesper thought he was going to be sick on his shoes.</p>
+      <p>“How many times has this happened to you?” she asked him.</p>
+      <p>Dennis sat down on a stool at the counter. Mara set a glass of water in front of him.</p>
+      <p>“Twice that I know of. First time they gave me a pin.”</p>
+      <p>“A pin,” Vesper said.</p>
+      <p>He turned back the collar of his blue shirt. There was a little enamel pin underneath, a white hand on a field of blue. The tip of the thumb was chipped.</p>
+      <p>“They had a slide on the freight line up at the ore docks last winter. A guy got his leg caught under a hopper and I got him out. He came over to the house on Christmas Day with a bottle of rye for my old man.”</p>
+      <p>Dennis put the glass to his lips. He’d left a little row of wet fingerprints on the counter.</p>
+      <p>“My dad wanted to know how come I never said anything about it. I told him I didn’t want to make a big deal out of it.”</p>
+      <p>There’d been a picture in the paper. His mother had it in a frame on the piano. In the picture Dennis was walking along beside a stretcher, holding the injured man’s hand.</p>
+      <p>“I remember going to work in the morning,” he said. “I remember trying to get a stain out of my pants with a toothbrush. Everything in between, I got from the paper.”</p>
+      <p>He drank the water.</p>
+      <p>“Can I use your phone? I’d like to get my girl down here to walk over there with me.”</p>
+      <p>Mara pointed him toward the pie case.</p>
+      <p>By nine o’clock every key in the pitcher was back in the hands of somebody who could tell Mara what door it opened. Mara wrote down the names, the door numbers and the time on the backs of the pink tickets. She had the men at the counter sign as witnesses. One of them was a retired judge who’d been hoping for years to get through his breakfast without anybody finding that out.</p>
+      <p>At nine fifteen June sprang out of the booth so fast she left a boot behind.</p>
+      <p>Her father was coming through the door.</p>
+      <p>Ren Ish was a tall, thin man whose hair had gone white in a strip down the middle. He went down on one knee to catch his daughter and stayed there with his face up against the side of her neck. People on their way in stepped around them. After a while Mara went over and turned the sign in the window around to <em>Closed</em>.</p>
+      <p>Vesper found her egg on the windowsill. The grain of rice had made a little dimple in the white.</p>
+      <p>She’d gotten a good look at both hands in the light over the washbasin. Mrs. Pelli’s pin had gone up under the nail of her right middle finger and come out through the side. There was gray paint under what was left of her left thumbnail.</p>
+      <p>She had washed both hands twice.</p>
+      <p>“Can you move over a little?”</p>
+      <p>Kiln was standing beside her with a wooden kitchen chair balanced on his left shoulder. His right arm was in a blue sling. The clinic had sent him out the door with his shirt buttoned wrong.</p>
+      <p>She moved over. He set the chair at the head of the table. It was a plain maple kitchen chair with four stout legs and a price tag from the furniture exchange still hanging by a thread from one of the rungs.</p>
+      <p>“What do you think?” he asked.</p>
+      <p>A man who couldn’t button his own shirt had walked all the way down to the furniture exchange and back because he’d told a little girl he’d get a chair for a woman he’d never met.</p>
+      <p>Vesper put her head down on the table.</p>
+      <p>Kiln waited.</p>
+      <p>After a little while he reached across with his good hand and laid it on the back of her neck.</p>
+      <p>He left it there until she was ready to sit up.</p>
+      <hr>
+      <p>By ten they’d told him everything they knew. Kiln wanted to go back up to the clinic.</p>
+      <p>The clinic had a little machine for settling arguments about whose insurance ought to pay for an accident on the job. Kiln borrowed it for ten minutes from a woman he’d once gotten out of an elevator between floors.</p>
+      <p>It ran on a dry cell. Vesper made him take the back off and show her the battery and the empty space all around it before she let him fit the little cup over the socket behind her ear.</p>
+      <p>A strip of paper came out.</p>
+      <p>They did it again.</p>
+      <p>At six seventeen the City had taken her arms. At six fifty-four it had taken them again. The machine printed both times in red alongside the word <em>OVERRIDE</em>.</p>
+      <p>At seven fifty-two there was a charge for twenty-three breakfasts.</p>
+      <p>That was it.</p>
+      <p>Vesper wanted to take that machine to pieces. What she wanted particularly was to get at the little wheel that printed the times and roll it forward with the ball of her thumb until it got to seven fifty-three, and see what the hell happened then.</p>
+      <p>“Can you get at the pictures you took?” Kiln asked.</p>
+      <p>She could. You paid a little extra every month for a private strip of memory and you could look at what you’d put on it with the lead out. She went back to the second picture at the gate. There was June in one yellow boot with her sock getting wet in a puddle.</p>
+      <p>She’d been hoping there might be something after that.</p>
+      <p>There wasn’t. She hadn’t thought to take a picture of herself having breakfast.</p>
+      <p>Kiln folded the two copies together and put them in his wallet.</p>
+      <p>When they got back to Canal Tea, Ren was sitting on the curb in his good pants working a knot out of a shoelace with a ballpoint pen. He’d brought June’s school shoes and forgotten the socks.</p>
+      <p>While they watched, he took off his shoes, peeled off his socks and put them on her.</p>
+      <p>Inside, Mrs. Pelli was rocking the baby in the new chair, tipping back on two legs and coming forward with a little double knock. She’d found a neighbor to take Mrs. Ellis her steak sandwich. She wanted Kiln to know that one of those girls had eaten three pancakes.</p>
+      <hr>
+      <p>At eleven forty, while Mara was opening up for lunch, the transit syndicate sent a woman down to see them about the lamp.</p>
+      <p>Her name was Fran Bender. Vesper knew her a little. She had a son in the same building where Vesper’s mother had lived and she’d been a great help to the family the winter the heat went out. She’d gotten them three nights at a hotel with a pool.</p>
+      <p>She had three copies of a statement in a brown folder.</p>
+      <p>It said that a defect in the spring of an inspection lamp had caused a series of irregular flashes on the morning of October 5. A passing boat had mistaken the flashes for a call for help.</p>
+      <p>“That’s a hell of a spring,” Kiln said. “It spelled her name right.”</p>
+      <p>Fran put her glasses on. “I thought you’d like that part.”</p>
+      <p>She’d gotten them until noon tomorrow to sign. If they did, the whole business at Seven would come off their records. Kiln’s hand would go down as an accident in the balance pit. They could both be back at work on Wednesday.</p>
+      <p>There was a deduction of a dollar eighteen for the bulb.</p>
+      <p>Vesper read it twice.</p>
+      <p>“What about the eight minutes here?” she asked.</p>
+      <p>Fran looked up from her coffee.</p>
+      <p>“Seven fifty-two to eight,” Vesper said. “I’d like to know who was on the other end of my line.”</p>
+      <p>Fran put her cup down very carefully in the wet ring it had made on the table.</p>
+      <p>“Did you lose some time?”</p>
+      <p>Vesper had spent the last three hours trying to think of a way to describe what had happened to her without sounding crazy. Fran had a name for it ready to go.</p>
+      <p>“Yes.”</p>
+      <p>“Did anybody get hurt?”</p>
+      <p>“Why?”</p>
+      <p>“Because if somebody did, you’re going to want to file before the end of your shift.”</p>
+      <p>Fran took a form out of the back of the folder. She turned it over, checked the date in the corner and put it back. She found a newer one and gave it to Vesper.</p>
+      <p>On her way out she held the door for a man pushing a double stroller. Behind him came a party of women in the white cotton dresses they wore in the steam laundry. More were coming down the street from the direction of the red train, some with kids on their shoulders. A little boy in a baseball uniform was trying to read the lunch specials backward through the glass.</p>
+      <p>Mara went to the door.</p>
+      <p>“Anybody here from the Larches?”</p>
+      <p>A woman at the head of the line shook her head.</p>
+      <p>“Bayview,” she said. “They told us you knew what to do.”</p>
+      <p>While Mara was getting the lunch crowd seated, Kiln ducked his head under the table for a look at the writing.</p>
+      <p>“How’d you get the little girl down here to read it?” he asked.</p>
+      <p>It was a good question.</p>
+      <hr>
+      <p>Vesper found June out by the canal, feeding the last of the toast to a carp with a white spot on its head. Ren was a little way up the walk talking to the lady from Bayview. He had the long letter out. Each of them had hold of an end to keep it out of the water.</p>
+      <p>June moved over to give Vesper room on the bottom rail.</p>
+      <p>“How’d you know to look under the table?” Vesper asked her.</p>
+      <p>“You kept dropping your fork.”</p>
+      <p>June broke off a piece of crust.</p>
+      <p>“The first time I got it for you. Then you did it again and I thought you were doing it to be funny. The third time I saw what you were doing with your finger.”</p>
+      <p>“Were you scared?”</p>
+      <p>“Yeah,” June said. “You kept talking to Mrs. Pelli the whole time.”</p>
+      <p>They watched the carp come up for the crust.</p>
+      <p>“Mrs. Pelli said you were very nice,” June said.</p>
+      <p>Vesper put her hands in the pockets of her jacket.</p>
+      <p>“June, I’ve been trying to figure out how I got all those people to give me the keys to their homes. I didn’t know a single one of them.”</p>
+      <p>“They knew you,” June said.</p>
+      <p>She threw the rest of the toast out as far as she could.</p>
+      <p>“You told ’em who you were.”</p>
+      <p>“What did I tell them?”</p>
+      <p>June looked up at her.</p>
+      <p>“‘I’m Vesper,’” she said. “‘I’m the one who called the boat.’”</p>
+      </div>
+      <div class="chapter-end">
+        <span>End of chapter two</span>
+        <a class="back-to-contents" href="#chapters"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg>Back to chapters</a>
+        <button class="download" disabled>The novel · $25</button>
+        <span>Unavailable · $10 US shipping</span>
+      </div>
+    </article>
+  </div>
 </main>
 <footer>
   <div class="wrap foot-inner">

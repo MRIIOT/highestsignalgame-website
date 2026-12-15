@@ -6,7 +6,7 @@ Explore the Rain Register tabletop set for 1–4 players. Choose four agents, st
 
 On PC, play Market Atrium, Relay Exchange, Founder’s Tower and Clinic Run for free. The separate full download includes all 14 missions. Play in real time or use action points to plan each turn. The game runs offline by default. Optional City Intelligence features use your own Gemini API key.
 
-Vesper and Kiln have never been allowed to leave Bellwether. When a rescue boat arrives, their orders are to turn it away. [Read Chapter 1, The Girl at the Gate](https://highestsignal.link/novel/#chapter-1).
+Vesper and Kiln have never been allowed to leave Bellwether. When a rescue boat arrives, their orders are to turn it away. [Open the book](https://highestsignal.link/novel/) or go directly to [Chapter 1, The Girl at the Gate](https://highestsignal.link/novel/#chapter-1) or [Chapter 2, The Second Sitting](https://highestsignal.link/novel/#chapter-2).
 
 This repository contains the public site and the four-mission desktop demos. The game source and full downloads are kept separately. Only the demo packages belong in public releases.
 
@@ -28,7 +28,7 @@ GitHub Pages serves the static site from the root of `main`. There’s no build 
 
 ## Novel and store
 
-The chapter is static HTML in `novel/index.html`. The cover and Bellwether artwork are in `assets/novel/`. The reader supports text sizing, a paper background, plain-text copying, and read-aloud playback with the browser’s English voices. Keep only chapter text inside `.prose`. Both copy and narration use its paragraphs and blockquotes, with `<hr>` for scene breaks.
+The novel is static HTML in `novel/index.html`. The cover opens to the dedication and the list of published chapters at `#chapters`. To publish another chapter, add a link in `#contents` and an article in `#reader` with a matching `chapter-N` ID and unique heading ID. These links double as bookmarks. Only the targeted article appears, including when JavaScript is off. The cover and Bellwether artwork are in `assets/novel/`. The reader supports text sizing, a paper background, plain-text copying, and read-aloud playback with the browser’s English voices. Keep only chapter text inside `.prose`. Both copy and narration use its paragraphs and blockquotes, with `<hr>` for scene breaks.
 
 The homepage store and PC game page use the same Stripe Payment Link for the $5 full game. Keep the two checkout URLs in sync. Stripe redirects buyers to their private download page after payment. The download window is 24 hours and the link is delivered in the browser. The board game ($70 plus $25 for US shipping) and print novel ($25 plus $10 for US shipping) remain visible with purchasing disabled.
 
