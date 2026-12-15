@@ -12,29 +12,19 @@ Kiln is holding the gate for one of them.
 
 What else is waiting on the other side?
 
-[Open the book](https://highestsignal.link/novel/) or [browse all 17 chapters and the coda](https://highestsignal.link/novel/#chapters).
+[Open the book](https://highestsignal.link/novel/) or [browse all eight chapters](https://highestsignal.link/novel/#chapters).
 
 <details>
 <summary>Direct chapter links</summary>
 
-- [Chapter 1, The Girl at the Gate](https://highestsignal.link/novel/#chapter-1)
-- [Chapter 2, The Second Sitting](https://highestsignal.link/novel/#chapter-2)
-- [Chapter 3, Someone on Nights](https://highestsignal.link/novel/#chapter-3)
-- [Chapter 4, The Key Business](https://highestsignal.link/novel/#chapter-4)
+- [Chapter 1, Dead Air](https://highestsignal.link/novel/#chapter-1)
+- [Chapter 2, The Red Market](https://highestsignal.link/novel/#chapter-2)
+- [Chapter 3, Second Shift](https://highestsignal.link/novel/#chapter-3)
+- [Chapter 4, Live Wire](https://highestsignal.link/novel/#chapter-4)
 - [Chapter 5, The Rain Register](https://highestsignal.link/novel/#chapter-5)
-- [Chapter 6, The Town That Moved](https://highestsignal.link/novel/#chapter-6)
-- [Chapter 7, A Quiet Place](https://highestsignal.link/novel/#chapter-7)
-- [Chapter 8, Incoming Mail](https://highestsignal.link/novel/#chapter-8)
-- [Chapter 9, The Founder’s Keys](https://highestsignal.link/novel/#chapter-9)
-- [Chapter 10, The Public Copy](https://highestsignal.link/novel/#chapter-10)
-- [Chapter 11, How to Borrow a Pair of Hands](https://highestsignal.link/novel/#chapter-11)
-- [Chapter 12, Room for One More](https://highestsignal.link/novel/#chapter-12)
-- [Chapter 13, The Last Train](https://highestsignal.link/novel/#chapter-13)
-- [Chapter 14, The First Passenger](https://highestsignal.link/novel/#chapter-14)
-- [Chapter 15, Highest Signal](https://highestsignal.link/novel/#chapter-15)
-- [Chapter 16, The Other Side of the Photograph](https://highestsignal.link/novel/#chapter-16)
-- [Chapter 17, The Keeper’s Entry](https://highestsignal.link/novel/#chapter-17)
-- [Coda, The Shape of Home](https://highestsignal.link/novel/#coda)
+- [Chapter 6, The Last Train](https://highestsignal.link/novel/#chapter-6)
+- [Chapter 7, Highest Signal](https://highestsignal.link/novel/#chapter-7)
+- [Chapter 8, The Other Side](https://highestsignal.link/novel/#chapter-8)
 
 </details>
 
@@ -58,7 +48,7 @@ GitHub Pages serves the static site from the root of `main`. There’s no build 
 
 ## Novel and store
 
-The novel is static HTML in `novel/index.html`. The cover opens to the dedication and the table of contents. Use the arrows on the page or your keyboard to turn the contents pages. Without JavaScript, the full list scrolls. Each chapter and the coda have a permanent link, and only the selected text appears. The cover and Bellwether artwork are in `assets/novel/`. The reader supports text sizing, a paper background, plain-text copying, and read-aloud playback with the browser’s English voices. Keep only chapter text inside `.prose`. Both copy and narration use its paragraphs and blockquotes, with `<hr>` for scene breaks.
+The novel is static HTML in `novel/index.html`. The cover opens to the dedication and the table of contents. Use the arrows on the page or your keyboard to turn the contents pages. Without JavaScript, the full list scrolls. Each of the eight chapters has a direct link, and only the selected text appears. The cover and Bellwether artwork are in `assets/novel/`. The reader supports text sizing, a paper background, plain-text copying, and read-aloud playback with the browser’s English voices. Keep only chapter text inside `.prose`. Both copy and narration use its paragraphs and blockquotes, with `<hr>` for scene breaks.
 
 The homepage store and PC game page use the same Stripe Payment Link for the $5 full game. Keep the two checkout URLs in sync. Stripe redirects buyers to their private download page after payment. The download window is 24 hours and the link is delivered in the browser. The board game ($70 plus $25 for US shipping) and print novel ($25 plus $10 for US shipping) remain visible with purchasing disabled.
 
