@@ -98,6 +98,14 @@
 .chapter-list small{display:block;color:var(--gilt);font:clamp(10px,2.1cqw,13px)/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.45em}
 .chapter-list .icon{position:absolute;width:.85em;right:0;top:.76em;color:var(--gilt)}
 .chapter-list a:is(:hover,:focus-visible,[aria-current]){background:#b0652321;color:#723914;outline-color:currentColor;outline-offset:-2px}
+/* Fit all three links on a narrow page without shrinking the type. */
+@container (max-width:420px){
+  .chapter-list{padding-block:11% 6%;--gap:clamp(5px,11cqw - 27px,14px)}
+  .chapter-list h2{margin-bottom:.34em}
+  .chapter-list a{padding-block:var(--gap);line-height:1.1}
+  .chapter-list small{margin-bottom:.2em}
+  .chapter-list .icon{top:calc(var(--gap) - 4px)}
+}
 #chapters:is(:target,.is-open) .leaf{transform:rotateY(-180deg)}
 #chapters:is(:target,.is-open) .book-cover{visibility:hidden}
 #chapters:is(:target,.is-open) .page{visibility:visible;transition-delay:0s}
