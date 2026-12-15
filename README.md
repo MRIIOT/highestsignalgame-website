@@ -8,7 +8,11 @@ On PC, play Market Atrium, Relay Exchange, Founder’s Tower and Clinic Run for 
 
 Bellwether breaks seventy-three years of radio silence to tell a rescue boat the fire left no survivors.
 
-Kiln is holding the gate open for one of them. Vesper reaches down to help. The City takes control of her hands. [Open the book](https://highestsignal.link/novel/) or [browse all 17 chapters and the coda](https://highestsignal.link/novel/#chapters).
+Kiln is holding the gate for one of them.
+
+What else is waiting on the other side?
+
+[Open the book](https://highestsignal.link/novel/) or [browse all 17 chapters and the coda](https://highestsignal.link/novel/#chapters).
 
 <details>
 <summary>Direct chapter links</summary>
