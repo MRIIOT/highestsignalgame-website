@@ -20,10 +20,10 @@
   <link rel="preload" href="../assets/fonts/spacegrotesk.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="../assets/novel/cover.webp" as="image">
   <link rel="stylesheet" href="../site.css?v=13">
-  <link rel="stylesheet" href="novel.css?v=4">
+  <link rel="stylesheet" href="novel.css?v=5">
   <script src="../soundtrack.js?v=5" defer></script>
   <script src="../site.js?v=11" defer></script>
-  <script src="novel.js?v=4" defer></script>
+  <script src="novel.js?v=5" defer></script>
 </head>
 <body class="novel" id="top">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,6 +35,9 @@
 <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-7 7m-3 9H4v-6m0 6 7-7"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="1.5"/><path d="M5 16H3V3h13v2"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </svg>
 <a class="skip" href="#chapter-1">Skip to chapter 1</a>
 <header class="topbar">
@@ -85,11 +88,49 @@
       <h2 id="chapter-title">The Girl at the Gate</h2>
       <div class="reading-tools" hidden>
         <span>27 min read</span>
-        <button id="smaller" aria-label="Decrease text size" title="Decrease text size">A−</button>
-        <button id="larger" aria-label="Increase text size" title="Increase text size">A+</button>
-        <button id="paper" aria-pressed="false" aria-label="Paper background">Paper</button>
+        <div class="display-tools">
+          <button id="smaller" aria-label="Decrease text size" title="Decrease text size">A−</button>
+          <button id="larger" aria-label="Increase text size" title="Increase text size">A+</button>
+          <button id="paper" aria-pressed="false" aria-label="Paper background">Paper</button>
+        </div>
+        <div class="chapter-actions">
+          <button id="copy-chapter" title="Copy the entire chapter as plain text">
+            <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>Copy chapter
+          </button>
+          <button id="read-aloud" title="Read aloud using your browser’s voices" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg><span>Read aloud</span>
+          </button>
+        </div>
       </div>
+      <div class="reader-status" role="status"></div>
     </header>
+    <dialog id="manual-copy" aria-labelledby="copy-title">
+      <div class="copy-heading">
+        <h3 id="copy-title">Copy chapter</h3>
+        <button aria-label="Close" class="square"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <p>Automatic copying is unavailable. Use Copy on the selected text, or press Ctrl+C or ⌘C.</p>
+      <textarea aria-label="Full chapter text" readonly></textarea>
+      <button class="select-text">Select all</button>
+    </dialog>
+    <div id="narration" role="group" aria-label="Read aloud controls" hidden>
+      <button id="toggle-reading" aria-label="Pause reading" title="Pause reading">
+        <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+      </button>
+      <select id="reader-voice" aria-label="Reading voice" title="Reading voice"><option value="">Auto</option></select>
+      <select id="reader-rate" aria-label="Reading speed" title="Reading speed">
+        <option value=".75">0.75×</option><option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option>
+      </select>
+      <button id="reader-follow" aria-pressed="true" title="Scroll with narration" aria-label="Scroll with narration">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5M6 12h12"/></svg>
+      </button>
+      <button id="stop-reading" aria-label="Stop reading" title="Stop reading">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <input id="reader-position" type="range" min="0" value="0" aria-label="Reading position">
+      <div class="player-notice" role="status"></div>
+    </div>
     <div class="prose">
       <p>The first time in seventy-three years that the City of Bellwether spoke to the outside world, Vesper was down on her knees trying to get a hard-boiled egg out of a vending machine.</p>
       <p>She’d paid for it. She could see it sitting there in its little paper cup, tipped up against the glass. Another half inch with the corner of her fare card and she’d have it.</p>

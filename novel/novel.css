@@ -30,18 +30,47 @@
   --text:#ede8db;--sub:#b3bbb6;--rule:#404b49;--mark:var(--amber);--size:21px;
   padding:clamp(55px,7vw,115px) 0;border-top:1px solid var(--wire);background:#0a1316;color:var(--text)
 }
-#chapter-1.paper{background:#f5eedc;--text:#28231b;--sub:#5f5648;--rule:#b0a695;--mark:#9b4408;--accent:#ffb05e}
+#chapter-1.paper{background:#f5eedc;--text:#28231b;--sub:#5f5648;--rule:#b0a695;--mark:#9b4408;--accent:#ffb05e;--player:#fff8e8}
 #chapter-1:focus{outline:none}
 #chapter-1 :focus-visible{outline-color:currentColor}
 .chapter-heading,.chapter-end{display:grid;justify-items:center;text-align:center;width:90%;margin:auto}
 .chapter-heading .eyebrow{color:var(--mark);gap:18px}
 .chapter-heading .eyebrow:before,.chapter-heading .eyebrow:after{content:"";width:46px;height:1px;background:currentColor;box-shadow:none;transform:none;margin:0}
 #chapter-title{font:400 clamp(38px,5vw,72px)/1.12 var(--serif);text-transform:none;letter-spacing:-.045em;margin:.32em 0 .48em;text-wrap:balance}
-.reading-tools{display:flex;align-items:center;gap:8px;color:var(--sub);font:13px/1.2 var(--mono)}
-.reading-tools span{margin-right:10px}
-.reading-tools button{border:1px solid var(--rule);min-width:42px;height:42px;padding:0 10px}
-.reading-tools button:hover,.reading-tools [aria-pressed=true]{color:var(--text);border-color:var(--mark)}
+.reading-tools,.display-tools,.chapter-actions,.reading-tools button{display:flex;align-items:center;justify-content:center;gap:8px}
+.reading-tools{flex-wrap:wrap;color:var(--sub);font:13px/1.2 var(--mono)}
+.reading-tools>span{margin-right:10px}
+.reading-tools button{border:1px solid var(--rule);min-width:44px;height:44px;padding:0 11px;white-space:nowrap}
+.reading-tools .icon{width:18px;height:18px}
+.reading-tools button:hover,.reading-tools [aria-pressed=true],#copy-chapter.copied{color:var(--mark);border-color:var(--mark)}
 .reading-tools button:disabled{opacity:.4;cursor:default}
+#read-aloud{color:var(--mark);border-color:currentColor;min-width:10em}
+#read-aloud:hover{background:color-mix(in srgb,var(--mark) 10%,transparent)}
+.chapter-heading{position:relative}
+.reader-status{position:absolute;top:100%;padding-top:10px;color:var(--mark);font:13px/1.5 var(--mono)}
+#manual-copy:not([open]){display:none}
+#manual-copy{padding:20px;width:min(92vw,480px)}
+.copy-heading{display:flex;align-items:center;justify-content:space-between}
+.copy-heading h3{font:26px var(--serif);margin:0}
+#manual-copy p{margin:16px 0}
+#manual-copy textarea{display:block;width:100%;height:min(36dvh,260px);font:16px/1.5 var(--serif);padding:10px;background:var(--ink);color:inherit;border:1px solid var(--wire)}
+#manual-copy .select-text{color:var(--amber);border:1px solid currentColor;padding:10px 15px;margin-top:16px}
+/* The compact player stays in reach as the chapter scrolls. */
+#narration{
+  position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:4;
+  width:min(calc(100% - 20px),475px);padding:5px 8px 1px;background:var(--player,#101e22);
+  box-shadow:0 6px 28px #0004;border:1px solid var(--rule);font:14px/1.2 Space,Arial,sans-serif;
+  display:grid;grid-template-columns:44px minmax(0,1fr) 5em 44px 44px;align-items:center
+}
+#narration button{height:44px;display:grid;place-items:center;color:var(--sub)}
+#narration button:hover,#narration [aria-pressed=true],#narration #toggle-reading{color:var(--mark)}
+#toggle-reading .icon{width:30px;height:30px}
+#narration select{cursor:pointer;min-width:0;width:100%;height:42px;border:none;color:var(--text);background:var(--player,#101e22);font:inherit;text-overflow:ellipsis}
+#reader-voice{padding-inline:6px}
+#reader-position{grid-column:1/-1;width:calc(100% - 14px);margin:0 7px;height:24px;cursor:pointer;accent-color:var(--mark)}
+.player-notice:not(:empty){grid-column:1/-1;padding:6px 8px 10px}
+.paper #narration{color-scheme:light}
+.prose .speaking{background:color-mix(in srgb,var(--mark) 10%,transparent);box-shadow:-3px 0 var(--mark)}
 .prose{width:min(88%,34em);margin:clamp(38px,4vw,66px) auto 0;font:400 var(--size)/1.68 var(--serif)}
 .prose p+p{text-indent:1.5em}
 .prose p:first-child:first-letter{float:left;font-size:3.55em;line-height:.79;padding:.11em .09em 0 0;color:var(--mark)}
@@ -66,7 +95,10 @@
   .blurb a{margin:24px auto 0;padding-inline:22px}
   .book-cover{width:min(74%,285px)}
   #chapter-1{--size:19px}
-  .reading-tools{gap:6px;font-size:12px}
-  .reading-tools span{margin-right:3px}
+  .reading-tools{font-size:12px;max-width:320px}
+  .reading-tools>span{margin-right:4px}
+  .display-tools,.chapter-actions,.reading-tools button{gap:6px}
+  .chapter-actions button{padding-inline:10px}
+  #reader-voice{padding-inline:2px}
   .prose{line-height:1.61}
 }
